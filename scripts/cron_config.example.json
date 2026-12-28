@@ -1,0 +1,20 @@
+{
+  "rclone_remote": "gdrive:NURTURE_2027/Flight_Plans",
+  "work_dir": "/home/youruser/fpcheck_cron_work",
+  "day_dir_regex": "^\\d{8}_[^/]+/day[+-]?\\d+$",
+  "report_subdir_name": "flightplan_check_reports",
+  "movinglines_dir": "/home/youruser/fp/movinglines",
+  "propose": true,
+  "email_enabled": true,
+  "smtp_host": "smtp.gmail.com",
+  "smtp_port": 587,
+  "smtp_use_tls": true,
+  "smtp_user": "your-bot-email@gmail.com",
+  "smtp_password_env": "FPCHECK_SMTP_PASSWORD",
+  "email_from": "your-bot-email@gmail.com",
+  "email_to": ["flightplanners@example.com", "pilots@example.com"],
+  "check_config": {
+    "fir_wp_tolerance_nm": 5.0,
+    "use_live_sua": true
+  }
+}

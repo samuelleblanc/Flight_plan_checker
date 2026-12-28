@@ -195,11 +195,33 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     sub.add_parser("list-checks", help="List available validation checks.")
 
+    p_cron = sub.add_parser("cron-sync", help="Poll a Google Drive folder via rclone, check new/updated xlsx files, upload reports, and send emails.")
+    p_cron.add_argument("--config", required=True, help="Path to cron_config.json.")
+    p_cron.add_argument("--dry-run", action="store_true", help="List matching new/updated files without downloading or emailing.")
+    p_cron.add_argument("--force", action="store_true", help="Re-check all matching files even if unchanged since last run.")
+
     args = parser.parse_args(argv)
     if args.command == "list-checks":
         print("Available validation checks:")
         for cid, desc in CHECK_DESCRIPTIONS.items():
             print(f"  {cid:<12} {desc}")
+        return 0
+
+    if args.command == "cron-sync":
+        from .cron_sync import CronSyncConfig, run_cron_sync
+
+        ccfg = CronSyncConfig.from_json_file(args.config)
+        if args.dry_run:
+            ccfg.dry_run = True
+        if args.force:
+            ccfg.force = True
+        results = run_cron_sync(ccfg)
+        if not results:
+            print("No new or updated flight plans found.")
+        else:
+            for r in results:
+                print(f"  [{r['status']}] {r['path']} -> {r.get('remote_report_dir', '')} "
+                      f"(errors={r.get('errors', '-')}, warnings={r.get('warnings', '-')})")
         return 0
 
     if args.command == "demo":
