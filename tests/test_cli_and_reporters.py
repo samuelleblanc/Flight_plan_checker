@@ -64,3 +64,22 @@ def test_cli_kml_input_and_kmz_export(tmp_path: Path):
     with zipfile.ZipFile(kmz_out) as zf:
         assert "doc.kml" in zf.namelist()
     assert xlsx_out.is_file()
+
+
+def test_cli_propose_reduces_issues(tmp_path: Path):
+    xlsx_in, _ = create_sample_flight_plans(tmp_path)
+    prop_out = tmp_path / "sample_proposed.xlsx"
+    cli_main(["check", str(xlsx_in), "--propose-out", str(prop_out), "--quiet"])
+    assert prop_out.is_file()
+    wb = openpyxl.load_workbook(prop_out)
+    assert "Proposed_Changes" in wb.sheetnames
+    wb.close()
+
+    from flightplan_checker.checks import run_checks
+    from flightplan_checker.loaders import load_flight_plans
+
+    orig_plan = load_flight_plans(xlsx_in)[0]
+    prop_plan = load_flight_plans(prop_out)[0]
+    orig_rep = run_checks(orig_plan)
+    prop_rep = run_checks(prop_plan)
+    assert (prop_rep.error_count + prop_rep.warning_count) < (orig_rep.error_count + orig_rep.warning_count)

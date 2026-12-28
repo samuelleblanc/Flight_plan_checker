@@ -14,7 +14,7 @@ from ..movinglines_bridge import MovingLinesBridge
 
 
 # Columns to ignore when treating a workbook sheet as a flight plan.
-_IGNORED_SHEETS = {"special_points", "audit_summary", "fir_crossings", "notes", "readme", "summary"}
+_IGNORED_SHEETS = {"special_points", "audit_summary", "fir_crossings", "proposed_changes", "notes", "readme", "summary"}
 
 
 def _norm_header(val: Any) -> str:
