@@ -17,6 +17,7 @@ from ..movinglines_bridge import MovingLinesBridge
 
 
 _GREENLAND_GEOJSON = Path(__file__).resolve().parent.parent / "data" / "greenland_coast.geojson"
+_NURTURE_KMZ = Path(__file__).resolve().parent.parent / "data" / "NURTURE_27_Dropsonde_Limits.kmz"
 
 
 def _local_tag(tag: str) -> str:
@@ -124,7 +125,13 @@ def _parse_nodrop_kmz(path: str | Path) -> Tuple[List[Tuple[str, LineString]], L
                             parts = tok.split(",")
                             if len(parts) >= 2:
                                 pts.append((float(parts[0]), float(parts[1])))
-                        if len(pts) >= 2:
+                        if len(pts) >= 4 and pts[0] == pts[-1]:
+                            poly = Polygon(pts)
+                            if not poly.is_valid:
+                                poly = poly.buffer(0)
+                            if not poly.is_empty:
+                                polys.append((name or "Village Circle", poly))
+                        elif len(pts) >= 2:
                             lines.append((name or "Canada No-Drop Line", LineString(pts)))
             elif t == "Polygon":
                 for cel in sub.iter():
@@ -222,8 +229,13 @@ def run_dropsonde_check(
 
     nodrop_lines: List[Tuple[str, LineString]] = []
     nodrop_polys: List[Tuple[str, Polygon]] = []
-    if config.dropsonde_kmz_path:
-        nodrop_lines, nodrop_polys = _parse_nodrop_kmz(config.dropsonde_kmz_path)
+    kmz_to_use = config.dropsonde_kmz_path
+    if not kmz_to_use and _NURTURE_KMZ.is_file():
+        ctx = f"{plan.campaign or ''} {plan.name or ''} {plan.source_path or ''}".lower()
+        if "nurture" in ctx:
+            kmz_to_use = str(_NURTURE_KMZ)
+    if kmz_to_use:
+        nodrop_lines, nodrop_polys = _parse_nodrop_kmz(kmz_to_use)
 
     gl_geom = _load_greenland_geom()
     gl_minx, gl_miny, gl_maxx, gl_maxy = gl_geom.bounds if gl_geom is not None else (0, 0, 0, 0)

@@ -28,7 +28,7 @@ fpcheck = "flightplan_checker.cli:main"
 include = ["flightplan_checker*"]
 
 [tool.setuptools.package-data]
-flightplan_checker = ["data/*.geojson"]
+flightplan_checker = ["data/*.geojson", "data/*.kmz"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

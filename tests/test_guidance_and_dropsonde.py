@@ -125,3 +125,31 @@ def test_special_points_excel_loader_and_dropsonde_checks(tmp_path: Path):
     assert ("DS03", "DROPSONDE_GREENLAND_COAST_BUFFER") in codes_by_lbl
     # DS04 on the central ice cap should not be flagged
     assert not any(lbl == "DS04" for lbl, _ in codes_by_lbl)
+
+
+def test_nurture_kmz_scoping_and_real_data():
+    # Dropsonde south of the real 'No-Drop Zone' red line (48.0N, -80.0W)
+    # and one north of the line over Hudson Bay (59.0N, -85.0W)
+    sondes = [
+        SpecialPoint("DS_SOUTH", "drop_sonde", 48.0, -80.0),
+        SpecialPoint("DS_BAY", "drop_sonde", 59.0, -85.0),
+    ]
+    wps = [Waypoint(0, 50.0, -85.0, alt_kft=40.0, name="ALPHA"), Waypoint(1, 60.0, -80.0, alt_kft=40.0, name="BRAVO")]
+
+    nurture_plan = FlightPlan(
+        name="N777", source_path="mem.xlsx", source_format="excel",
+        waypoints=wps, special_points=sondes, campaign="NURTURE2027",
+    )
+    other_plan = FlightPlan(
+        name="N777", source_path="mem.xlsx", source_format="excel",
+        waypoints=wps, special_points=sondes, campaign="ARCSIX",
+    )
+    cfg = CheckConfig(enabled_checks=["dropsonde"], use_faacifp=False)
+
+    rep_n = run_checks(nurture_plan, config=cfg, firs=[], airspaces=[])
+    assert any(f.code == "DROPSONDE_IN_CANADA_NODROP" and f.details.get("label") == "DS_SOUTH" for f in rep_n.findings)
+    assert not any(f.details.get("label") == "DS_BAY" for f in rep_n.findings)
+
+    # Should NOT apply NURTURE KMZ when campaign is ARCSIX
+    rep_o = run_checks(other_plan, config=cfg, firs=[], airspaces=[])
+    assert not any(f.code == "DROPSONDE_IN_CANADA_NODROP" for f in rep_o.findings)
