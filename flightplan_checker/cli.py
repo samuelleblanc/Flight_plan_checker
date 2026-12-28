@@ -1,0 +1,170 @@
+"""Command-line interface (`fpcheck`) for the Research Flight Plan Checker."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+from typing import List, Optional
+
+from .checks import CHECK_DESCRIPTIONS, run_checks
+from .loaders import load_flight_plans
+from .models import CheckConfig
+from .movinglines_bridge import MovingLinesBridge
+from .reporters import (
+    export_annotated_excel,
+    export_annotated_kml,
+    format_terminal_summary,
+    write_html_map_report,
+    write_json_report,
+    write_markdown_report,
+)
+
+
+def _build_config(args: argparse.Namespace) -> CheckConfig:
+    enabled = [c.strip() for c in args.checks.split(",") if c.strip()] if args.checks else None
+    disabled = [c.strip() for c in args.skip.split(",") if c.strip()] if args.skip else []
+    force_alt = True if args.enforce_alt_rule else (False if args.no_alt_rule else None)
+    return CheckConfig(
+        fir_wp_tolerance_nm=args.fir_tolerance_nm,
+        use_faacifp=not args.no_faacifp,
+        faacifp_path=args.faacifp,
+        check_published_fixes=not args.no_faacifp,
+        use_live_sua=args.live_sua,
+        sua_cache_path=args.sua_cache,
+        include_moa_alert=not args.no_moa,
+        include_canadian=not args.no_canadian,
+        local_airspace_paths=list(args.airspace_file or []),
+        airspace_alt_buffer_ft=args.alt_buffer_ft,
+        airspace_lateral_buffer_nm=args.lateral_buffer_nm,
+        airport_alt_tolerance_ft=args.airport_alt_tol_ft,
+        climb_buffer_min_target=args.climb_buffer_min,
+        climb_buffer_max_target=args.climb_buffer_max,
+        departure_alt_ft=args.dep_alt_ft,
+        arrival_alt_ft=args.arr_alt_ft,
+        platform_override=args.platform,
+        enabled_checks=enabled,
+        disabled_checks=disabled,
+        force_atc_alt_rule=force_alt,
+        movinglines_dir=args.movinglines_dir,
+    )
+
+
+def _add_check_args(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--sheet", help="Excel sheet name or KML folder/track name to check (default: all).")
+    p.add_argument("--platform", help="Override aircraft platform profile (e.g. p3, dc8, er2, c130).")
+    p.add_argument("--movinglines-dir", help="Path to samuelleblanc/fp movinglines directory.")
+    p.add_argument("--fir-tolerance-nm", type=float, default=5.0, help="Max NM from FIR boundary for a named waypoint (default: 5.0).")
+    p.add_argument("--faacifp", help="Path to custom FAACIFP18 ARINC 424 file.")
+    p.add_argument("--no-faacifp", action="store_true", help="Disable FAACIFP18 fix/airport/airspace loading.")
+    p.add_argument("--live-sua", action="store_true", help="Fetch live/scheduled FAA Special Use Airspace from sua.faa.gov WFS.")
+    p.add_argument("--sua-cache", help="Optional JSON cache path for live FAA SUA WFS responses.")
+    p.add_argument("--airspace-file", action="append", help="Additional local airspace file (.geojson, .kml, .kmz, .air). Repeatable.")
+    p.add_argument("--no-moa", action="store_true", help="Skip MOA/Alert/Advisory airspaces (check R/W/P/CYR/CYD only).")
+    p.add_argument("--no-canadian", action="store_true", help="Skip Canadian_classF_Airspaces.kmz.")
+    p.add_argument("--alt-buffer-ft", type=float, default=0.0, help="Vertical safety buffer [ft] for airspace intersection checks.")
+    p.add_argument("--lateral-buffer-nm", type=float, default=0.0, help="Lateral safety buffer [NM] for airspace intersection checks.")
+    p.add_argument("--airport-alt-tol-ft", type=float, default=500.0, help="Tolerance [ft] for departure/arrival airport elevation match.")
+    p.add_argument("--climb-buffer-min", type=float, default=20.0, help="Target min climb/descent waypoint buffer [min] (default: 20).")
+    p.add_argument("--climb-buffer-max", type=float, default=30.0, help="Target max climb/descent waypoint buffer [min] (default: 30).")
+    p.add_argument("--dep-alt-ft", type=float, help="Explicit departure airport elevation [ft MSL].")
+    p.add_argument("--arr-alt-ft", type=float, help="Explicit arrival airport elevation [ft MSL].")
+    p.add_argument("--enforce-alt-rule", action="store_true", help="Force ATC odd/even thousand-ft check regardless of platform.")
+    p.add_argument("--no-alt-rule", action="store_true", help="Disable ATC odd/even thousand-ft check.")
+    p.add_argument("--checks", help="Comma-separated list of check IDs to run.")
+    p.add_argument("--skip", help="Comma-separated list of check IDs to skip.")
+    p.add_argument("--md", dest="md_out", help="Write Markdown report to this path.")
+    p.add_argument("--json", dest="json_out", help="Write JSON report to this path.")
+    p.add_argument("--html", dest="html_out", help="Write interactive HTML map report to this path.")
+    p.add_argument("--xlsx-out", help="Write annotated Excel workbook (.xlsx) to this path.")
+    p.add_argument("--kml-out", help="Write annotated KML/KMZ (.kml or .kmz) to this path.")
+    p.add_argument("--out-dir", help="Write all reports (md, json, html, xlsx, kml) into this directory.")
+    p.add_argument("-q", "--quiet", action="store_true", help="Hide INFO findings in terminal output.")
+
+
+def _run_on_file(file_path: Path, args: argparse.Namespace) -> int:
+    cfg = _build_config(args)
+    bridge = MovingLinesBridge(movinglines_dir=cfg.movinglines_dir)
+    plans = load_flight_plans(file_path, sheet=args.sheet, bridge=bridge)
+
+    exit_code = 0
+    for idx, plan in enumerate(plans):
+        report = run_checks(plan, config=cfg, bridge=bridge)
+        print(format_terminal_summary(report, verbose=not args.quiet))
+        if report.error_count > 0:
+            exit_code = 1
+
+        stem = f"{file_path.stem}" if len(plans) == 1 else f"{file_path.stem}_{plan.name.replace(' ', '_')}"
+        if args.out_dir:
+            od = Path(args.out_dir)
+            od.mkdir(parents=True, exist_ok=True)
+            md_p = write_markdown_report(report, od / f"{stem}_report.md")
+            js_p = write_json_report(report, od / f"{stem}_report.json")
+            ht_p = write_html_map_report(report, od / f"{stem}_map.html")
+            xl_p = export_annotated_excel(report, od / f"{stem}_checked.xlsx")
+            km_p = export_annotated_kml(report, od / f"{stem}_checked.kml")
+            print(f"Saved reports:\n  MD  : {md_p}\n  JSON: {js_p}\n  HTML: {ht_p}\n  XLSX: {xl_p}\n  KML : {km_p}")
+        else:
+            suffix = "" if idx == 0 else f"_{idx + 1}"
+            if args.md_out:
+                p = Path(args.md_out)
+                out = p if idx == 0 else p.with_stem(p.stem + suffix)
+                print(f"Saved Markdown report: {write_markdown_report(report, out)}")
+            if args.json_out:
+                p = Path(args.json_out)
+                out = p if idx == 0 else p.with_stem(p.stem + suffix)
+                print(f"Saved JSON report: {write_json_report(report, out)}")
+            if args.html_out:
+                p = Path(args.html_out)
+                out = p if idx == 0 else p.with_stem(p.stem + suffix)
+                print(f"Saved HTML map report: {write_html_map_report(report, out)}")
+            if args.xlsx_out:
+                p = Path(args.xlsx_out)
+                out = p if idx == 0 else p.with_stem(p.stem + suffix)
+                print(f"Saved annotated Excel: {export_annotated_excel(report, out)}")
+            if args.kml_out:
+                p = Path(args.kml_out)
+                out = p if idx == 0 else p.with_stem(p.stem + suffix)
+                print(f"Saved annotated KML/KMZ: {export_annotated_kml(report, out)}")
+
+    return exit_code
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="fpcheck",
+        description="Automated pilot, FAA, FIR, and airspace checker for moving_lines flight plans.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_check = sub.add_parser("check", help="Check an Excel (.xlsx/.xlsm) or KML/KMZ flight plan.")
+    p_check.add_argument("file", help="Path to flight plan file (.xlsx, .xlsm, .kml, .kmz).")
+    _add_check_args(p_check)
+
+    p_demo = sub.add_parser("demo", help="Generate sample moving_lines flight plans and run the checker.")
+    p_demo.add_argument("--work-dir", default="./demo_output", help="Directory for sample plans and output reports.")
+    _add_check_args(p_demo)
+
+    sub.add_parser("list-checks", help="List available validation checks.")
+
+    args = parser.parse_args(argv)
+    if args.command == "list-checks":
+        print("Available validation checks:")
+        for cid, desc in CHECK_DESCRIPTIONS.items():
+            print(f"  {cid:<12} {desc}")
+        return 0
+
+    if args.command == "demo":
+        from .sample_data import create_sample_flight_plans
+
+        wd = Path(args.work_dir)
+        xlsx_p, _ = create_sample_flight_plans(wd)
+        if not args.out_dir and not any([args.md_out, args.json_out, args.html_out, args.xlsx_out, args.kml_out]):
+            args.out_dir = str(wd / "reports")
+        return _run_on_file(xlsx_p, args)
+
+    return _run_on_file(Path(args.file), args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

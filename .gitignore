@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+demo_output/
+audit_reports/
+hudson_bay_reports/
+vendor_fp/
