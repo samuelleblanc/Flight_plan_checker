@@ -50,6 +50,8 @@ class CronSyncConfig:
     check_config: CheckConfig = field(default_factory=CheckConfig)
     # Email options
     email_enabled: bool = True
+    email_backend: str = "mutt"  # "mutt" or "smtp"
+    mutt_bin: str = "mutt"
     smtp_host: str = ""
     smtp_port: int = 587
     smtp_use_tls: bool = True
@@ -157,8 +159,12 @@ def send_report_email(
     output_files: Sequence[Path],
     remote_report_dir: Optional[str] = None,
 ) -> None:
-    """Send an email summarizing check results with generated reports attached."""
-    if not cfg.email_enabled or not cfg.email_to or not cfg.smtp_host:
+    """Send an email summarizing check results with generated reports attached (via mutt or SMTP)."""
+    if not cfg.email_enabled or not cfg.email_to:
+        return
+
+    backend = cfg.email_backend.strip().lower()
+    if backend == "smtp" and not cfg.smtp_host:
         return
 
     worst = "PASS"
@@ -170,15 +176,10 @@ def send_report_email(
     total_err = sum(r.error_count for r in reports)
     total_warn = sum(r.warning_count for r in reports)
     fname = Path(remote_rel).name
-
-    msg = EmailMessage()
-    msg["Subject"] = f"[FlightPlan Check: {worst}] {fname} ({total_err} Errors, {total_warn} Warnings)"
-    msg["From"] = cfg.email_from or cfg.smtp_user
-    msg["To"] = ", ".join(cfg.email_to)
-    msg["Date"] = email.utils.formatdate(localtime=True)
+    subject = f"[FlightPlan Check: {worst}] {fname} ({total_err} Errors, {total_warn} Warnings)"
 
     body_lines = [
-        f"Automated Flight Plan Check Report",
+        "Automated Flight Plan Check Report",
         f"Remote File : {cfg.rclone_remote.rstrip('/')}/{remote_rel}",
     ]
     if remote_report_dir:
@@ -187,25 +188,47 @@ def send_report_email(
     for r in reports:
         body_lines.append(format_terminal_summary(r, verbose=True))
         body_lines.append("")
+    body_text = "\n".join(body_lines)
 
-    msg.set_content("\n".join(body_lines))
-
-    # Attach reports up to attach_max_mb
+    # Select attachments up to attach_max_mb (prioritize md, xlsx, html, kml, json)
     max_bytes = int(cfg.attach_max_mb * 1024 * 1024)
     attached_bytes = 0
-    # Prioritize smaller/high-value files first: md, xlsx, html, kml, json
     priority = {".md": 0, ".xlsx": 1, ".html": 2, ".kml": 3, ".kmz": 3, ".json": 4}
+    attachments: List[Path] = []
     for fpath in sorted(output_files, key=lambda p: (priority.get(p.suffix.lower(), 9), p.name)):
         if not fpath.is_file():
             continue
         sz = fpath.stat().st_size
         if attached_bytes + sz > max_bytes:
             continue
+        attachments.append(fpath)
+        attached_bytes += sz
+
+    if backend == "mutt":
+        cmd = [cfg.mutt_bin, "-s", subject]
+        if attachments:
+            cmd.append("-a")
+            cmd.extend(str(p) for p in attachments)
+        cmd.append("--")
+        cmd.extend(cfg.email_to)
+        env = os.environ.copy()
+        if cfg.email_from:
+            env["EMAIL"] = cfg.email_from
+        subprocess.run(cmd, input=body_text, text=True, env=env, check=True)
+        return
+
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = cfg.email_from or cfg.smtp_user
+    msg["To"] = ", ".join(cfg.email_to)
+    msg["Date"] = email.utils.formatdate(localtime=True)
+    msg.set_content(body_text)
+
+    for fpath in attachments:
         data = fpath.read_bytes()
         maintype = "text" if fpath.suffix.lower() in {".md", ".html", ".json"} else "application"
         subtype = fpath.suffix.lstrip(".").lower() or "octet-stream"
         msg.add_attachment(data, maintype=maintype, subtype=subtype, filename=fpath.name)
-        attached_bytes += sz
 
     password = os.environ.get(cfg.smtp_password_env, "")
     ctx = ssl.create_default_context()
