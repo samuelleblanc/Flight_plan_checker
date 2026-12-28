@@ -1,6 +1,10 @@
 # Research Flight Plan Checker (`flightplan-checker`)
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/samuelleblanc/Flight_plan_checker/blob/main/notebooks/Flight_Plan_Checker_Colab.ipynb)
+
 Automated pilot, FAA, FIR, and airspace safety checker for **already prepared research flight plans** (Excel `.xlsx`/`.xlsm` or `.kml`/`.kmz`), built on top of [`samuelleblanc/fp` (`moving_lines`)](https://github.com/samuelleblanc/fp).
+
+> **Google Colab Workflow:** Click **Open In Colab** above to run in your browser with zero local setup — upload any `.xlsx` / `.kml` / `.kmz` flight plan, view the interactive map and findings inline, and download the annotated Excel/KML/HTML reports.
 
 ## Highlights
 
