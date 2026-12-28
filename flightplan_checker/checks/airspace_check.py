@@ -28,7 +28,7 @@ _TYPE_LABELS = {
 
 def _zone_severity(zone: AirspaceZone) -> Severity:
     t = zone.airspace_type.upper()
-    if t in {"R", "P", "W", "CYR", "CYD", "D"}:
+    if t in {"R", "P", "W", "WARNING", "RESTRICTED", "PROHIBITED", "CYR", "CYD", "D"}:
         return Severity.ERROR
     if t in {"A", "M", "U", "CUSTOM", "SUA"}:
         return Severity.WARNING

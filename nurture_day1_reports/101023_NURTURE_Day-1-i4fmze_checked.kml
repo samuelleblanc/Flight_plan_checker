@@ -1,0 +1,969 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>N777 — Checked (FAIL)</name>
+    <Style id="trackStyle">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+      </IconStyle>
+      <LineStyle>
+        <color>fff8bd38</color>
+        <width>3.5</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>550000ff</color>
+      </PolyStyle>
+    </Style>
+    <Style id="errStyle">
+      <IconStyle>
+        <color>ff4444ef</color>
+        <scale>1.0</scale>
+      </IconStyle>
+      <LineStyle>
+        <color>ff4444ef</color>
+        <width>2.5</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>554444ef</color>
+      </PolyStyle>
+    </Style>
+    <Style id="warnStyle">
+      <IconStyle>
+        <color>ff0b9ef5</color>
+        <scale>1.0</scale>
+      </IconStyle>
+      <LineStyle>
+        <color>ff0b9ef5</color>
+        <width>2.5</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>440b9ef5</color>
+      </PolyStyle>
+    </Style>
+    <Style id="okStyle">
+      <IconStyle>
+        <color>ff5ec522</color>
+        <scale>1.0</scale>
+      </IconStyle>
+      <LineStyle>
+        <color>ff5ec522</color>
+        <width>2.5</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>335ec522</color>
+      </PolyStyle>
+    </Style>
+    <Style id="sugStyle">
+      <IconStyle>
+        <color>fffa8b38</color>
+        <scale>1.0</scale>
+      </IconStyle>
+      <LineStyle>
+        <color>fffa8b38</color>
+        <width>2.5</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>550000ff</color>
+      </PolyStyle>
+    </Style>
+    <Folder>
+      <name>Flight Track</name>
+      <Placemark>
+        <name>N777</name>
+        <styleUrl>#trackStyle</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>-76.360000,37.083300,4.0 -72.668000,36.941167,12192.0 -68.277104,38.002797,12192.0 -67.000000,41.116667,12192.0 -63.410956,49.150531,12192.0 -58.838333,43.866667,12192.0 -56.436674,41.163789,12192.0 -37.301788,50.504024,12192.0 -44.504372,58.911457,12192.0 -45.269109,49.584006,12192.0 -52.000000,47.000000,12192.0 -67.000000,41.116667,12192.0 -72.668000,36.941167,12192.0 -76.360547,37.082880,4.0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>KLFIX</name>
+        <description>WP #1
+Lat=37.08330, Lon=-76.36000
+Alt=13 ft</description>
+        <Point>
+          <coordinates>-76.360000,37.083300,4.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>ZIBUT</name>
+        <description>WP #2
+Lat=36.94117, Lon=-72.66800
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-72.668000,36.941167,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>N2303</name>
+        <description>WP #3
+Lat=38.00280, Lon=-68.27710
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-68.277104,38.002797,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>DOVEY</name>
+        <description>WP #4
+Lat=41.11667, Lon=-67.00000
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-67.000000,41.116667,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>N2305</name>
+        <description>WP #5
+Lat=49.15053, Lon=-63.41096
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-63.410956,49.150531,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>GRUPI</name>
+        <description>WP #6
+Lat=43.86667, Lon=-58.83833
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-58.838333,43.866667,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>N2307</name>
+        <description>WP #7
+Lat=41.16379, Lon=-56.43667
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-56.436674,41.163789,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>N2308</name>
+        <description>WP #8
+Lat=50.50402, Lon=-37.30179
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-37.301788,50.504024,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>N2309</name>
+        <description>WP #9
+Lat=58.91146, Lon=-44.50437
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-44.504372,58.911457,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>N2310</name>
+        <description>WP #10
+Lat=49.58401, Lon=-45.26911
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-45.269109,49.584006,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>OMSAT</name>
+        <description>WP #11
+Lat=47.00000, Lon=-52.00000
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-52.000000,47.000000,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>DOVEY</name>
+        <description>WP #12
+Lat=41.11667, Lon=-67.00000
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-67.000000,41.116667,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>ZIBUT</name>
+        <description>WP #13
+Lat=36.94117, Lon=-72.66800
+Alt=40000 ft</description>
+        <Point>
+          <coordinates>-72.668000,36.941167,12192.0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>KLFIX</name>
+        <description>WP #14
+Lat=37.08288, Lon=-76.36055
+Alt=13 ft</description>
+        <Point>
+          <coordinates>-76.360547,37.082880,4.0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Flagged Issues</name>
+      <Placemark>
+        <name>[WARNING] WP_ALIAS_FOR_PUBLISHED_FIX</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Waypoint 'KLFIX' is 0.04 NM from published AIRPORT 'KLFI' — do not give named ATC waypoints an alternate name.
+
+Recommendation: Use the published identifier 'KLFI' directly and annotate it on the routing sheet.</description>
+        <Point>
+          <coordinates>-76.360000,37.083300,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] WP_COORD_NOT_TENTH_MIN</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Waypoint N2303 (38.0028, -68.2771) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.
+
+Recommendation: Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.</description>
+        <Point>
+          <coordinates>-68.277104,38.002797,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] WP_FORBIDDEN_INITIAL_LETTER</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Waypoint name 'N2303' starts with 'N' — custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.
+
+Recommendation: Rename 'N2303' so it does not start with N, S, E, W, or H (and keep unique per flight).</description>
+        <Point>
+          <coordinates>-68.277104,38.002797,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] WP_COORD_NOT_TENTH_MIN</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Waypoint N2305 (49.1505, -63.4110) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.
+
+Recommendation: Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.</description>
+        <Point>
+          <coordinates>-63.410956,49.150531,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] WP_FORBIDDEN_INITIAL_LETTER</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Waypoint name 'N2305' starts with 'N' — custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.
+
+Recommendation: Rename 'N2305' so it does not start with N, S, E, W, or H (and keep unique per flight).</description>
+        <Point>
+          <coordinates>-63.410956,49.150531,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] WP_COORD_NOT_TENTH_MIN</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Waypoint N2307 (41.1638, -56.4367) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.
+
+Recommendation: Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.</description>
+        <Point>
+          <coordinates>-56.436674,41.163789,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] WP_FORBIDDEN_INITIAL_LETTER</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Waypoint name 'N2307' starts with 'N' — custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.
+
+Recommendation: Rename 'N2307' so it does not start with N, S, E, W, or H (and keep unique per flight).</description>
+        <Point>
+          <coordinates>-56.436674,41.163789,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] WP_COORD_NOT_TENTH_MIN</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Waypoint N2308 (50.5040, -37.3018) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.
+
+Recommendation: Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.</description>
+        <Point>
+          <coordinates>-37.301788,50.504024,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] WP_FORBIDDEN_INITIAL_LETTER</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Waypoint name 'N2308' starts with 'N' — custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.
+
+Recommendation: Rename 'N2308' so it does not start with N, S, E, W, or H (and keep unique per flight).</description>
+        <Point>
+          <coordinates>-37.301788,50.504024,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] WP_COORD_NOT_TENTH_MIN</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Waypoint N2309 (58.9115, -44.5044) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.
+
+Recommendation: Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.</description>
+        <Point>
+          <coordinates>-44.504372,58.911457,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] WP_FORBIDDEN_INITIAL_LETTER</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Waypoint name 'N2309' starts with 'N' — custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.
+
+Recommendation: Rename 'N2309' so it does not start with N, S, E, W, or H (and keep unique per flight).</description>
+        <Point>
+          <coordinates>-44.504372,58.911457,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] WP_COORD_NOT_TENTH_MIN</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Waypoint N2310 (49.5840, -45.2691) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.
+
+Recommendation: Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.</description>
+        <Point>
+          <coordinates>-45.269109,49.584006,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] WP_FORBIDDEN_INITIAL_LETTER</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Waypoint name 'N2310' starts with 'N' — custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.
+
+Recommendation: Rename 'N2310' so it does not start with N, S, E, W, or H (and keep unique per flight).</description>
+        <Point>
+          <coordinates>-45.269109,49.584006,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] WP_COORD_NOT_TENTH_MIN</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Waypoint KLFIX (37.0829, -76.3605) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.
+
+Recommendation: Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.</description>
+        <Point>
+          <coordinates>-76.360547,37.082880,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] WP_ALIAS_FOR_PUBLISHED_FIX</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Waypoint 'KLFIX' is 0.00 NM from published AIRPORT 'KLFI' — do not give named ATC waypoints an alternate name.
+
+Recommendation: Use the published identifier 'KLFI' directly and annotate it on the routing sheet.</description>
+        <Point>
+          <coordinates>-76.360547,37.082880,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] FIR_MISSING_WAYPOINT</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 4 crosses FIR boundary (KZNY → CZQM) without a waypoint (nearest is DOVEY at 53.4 NM).
+
+Recommendation: Insert published FAACIFP18 fix VITOL (19.9 NM from FIR boundary). Paste into Excel -&gt; Lat: 41.7833, Lon: -67.0000, WP: VITOL (N41 47.0, W067 00.0)</description>
+        <Point>
+          <coordinates>-66.623271,41.959952,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] FIR_MISSING_WAYPOINT</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 4 crosses FIR boundary (CZQM → CZUL) without a waypoint (nearest is N2305 at 70.6 NM).
+
+Recommendation: Insert a named waypoint within 5.0 NM of FIR boundary. Paste into Excel -&gt; Lat: 48.0243, Lon: -63.9141, WP: &lt;5-CHAR-FIX&gt; (N48 01.5, W063 54.8)</description>
+        <Point>
+          <coordinates>-63.914079,48.024319,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] FIR_MISSING_WAYPOINT</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 5 crosses FIR boundary (CZUL → CZQM) without a waypoint (nearest is N2305 at 57.0 NM).
+
+Recommendation: Insert a named waypoint within 5.0 NM of FIR boundary. Paste into Excel -&gt; Lat: 48.3266, Lon: -62.6979, WP: &lt;5-CHAR-FIX&gt; (N48 19.6, W062 41.9)</description>
+        <Point>
+          <coordinates>-62.697897,48.326561,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] FIR_MISSING_WAYPOINT</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 7 crosses FIR boundary (KZNY → CZQX) without a waypoint (nearest is OMSAT at 186.7 NM).
+
+Recommendation: Insert a named waypoint within 5.0 NM of FIR boundary. Paste into Excel -&gt; Lat: 45.0000, Lon: -48.5776, WP: &lt;5-CHAR-FIX&gt; (N45 00.0, W048 34.7)</description>
+        <Point>
+          <coordinates>-48.577614,45.000000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] FIR_MISSING_WAYPOINT</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 8 crosses FIR boundary (CZQX → BGGL) without a waypoint (nearest is N2309 at 27.1 NM).
+
+Recommendation: Insert a named waypoint within 5.0 NM of FIR boundary. Paste into Excel -&gt; Lat: 58.5000, Lon: -44.1519, WP: &lt;5-CHAR-FIX&gt; (N58 30.0, W044 09.1)</description>
+        <Point>
+          <coordinates>-44.151880,58.500000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] FIR_MISSING_WAYPOINT</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 9 crosses FIR boundary (BGGL → CZQX) without a waypoint (nearest is N2309 at 24.8 NM).
+
+Recommendation: Insert a named waypoint within 5.0 NM of FIR boundary. Paste into Excel -&gt; Lat: 58.5000, Lon: -44.5381, WP: &lt;5-CHAR-FIX&gt; (N58 30.0, W044 32.3)</description>
+        <Point>
+          <coordinates>-44.538107,58.500000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] FIR_MISSING_WAYPOINT</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 11 crosses FIR boundary (CZQX → CZQM) without a waypoint (nearest is GRUPI at 136.4 NM).
+
+Recommendation: Insert published FAACIFP18 fix PEPRA (21.9 NM from FIR boundary). Paste into Excel -&gt; Lat: 44.9372, Lon: -56.2317, WP: PEPRA (N44 56.2, W056 13.9)</description>
+        <Point>
+          <coordinates>-56.357376,45.290940,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] FIR_MISSING_WAYPOINT</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 11 crosses FIR boundary (CZQM → KZNY) without a waypoint (nearest is GRUPI at 136.6 NM).
+
+Recommendation: Insert published FAACIFP18 fix GAYBL (20.8 NM from FIR boundary). Paste into Excel -&gt; Lat: 42.8333, Lon: -62.0000, WP: GAYBL (N42 50.0, W062 00.0)</description>
+        <Point>
+          <coordinates>-61.813393,43.150970,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] AIRSPACE_W_INTERSECT</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 1 (KLFIX → ZIBUT, 13–40000 ft) intersects Warning airspace 'W-387B' (FL240 – UNLTD) [source: FAACIFP18].
+
+Recommendation: Reroute around W-387B, adjust altitude outside FL240 – UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.</description>
+        <Point>
+          <coordinates>-72.668000,36.941167,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] AIRSPACE_W_INTERSECT</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 1 (KLFIX → ZIBUT, 13–40000 ft) intersects Warning airspace 'W-387A' (GND – 23999 ft MSL) [source: FAACIFP18].
+
+Recommendation: Reroute around W-387A, adjust altitude outside GND – 23999 ft MSL, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.</description>
+        <Point>
+          <coordinates>-72.668000,36.941167,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] AIRSPACE_W_INTERSECT</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 1 (KLFIX → ZIBUT, 13–40000 ft) intersects Warning airspace 'W-386' (GND – UNLTD) [source: FAACIFP18].
+
+Recommendation: Reroute around W-386, adjust altitude outside GND – UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.</description>
+        <Point>
+          <coordinates>-75.500000,37.050192,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] AIRSPACE_W_INTERSECT</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 2 (ZIBUT → N2303, 40000–40000 ft) intersects Warning airspace 'W-387B' (FL240 – UNLTD) [source: FAACIFP18].
+
+Recommendation: Reroute around W-387B, adjust altitude outside FL240 – UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.</description>
+        <Point>
+          <coordinates>-72.668000,36.941167,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] AIRSPACE_W_INTERSECT</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 12 (DOVEY → ZIBUT, 40000–40000 ft) intersects Warning airspace 'W-387B' (FL240 – UNLTD) [source: FAACIFP18].
+
+Recommendation: Reroute around W-387B, adjust altitude outside FL240 – UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.</description>
+        <Point>
+          <coordinates>-72.668000,36.941167,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] AIRSPACE_W_INTERSECT</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 12 (DOVEY → ZIBUT, 40000–40000 ft) intersects Warning airspace 'W-105A' (GND – FL500) [source: FAACIFP18].
+
+Recommendation: Reroute around W-105A, adjust altitude outside GND – FL500, or obtain prior ATC/using-agency clearance. Controlling agency: FAA BOSTON ARTCC.</description>
+        <Point>
+          <coordinates>-68.528085,39.990958,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] AIRSPACE_W_INTERSECT</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 12 (DOVEY → ZIBUT, 40000–40000 ft) intersects Warning airspace 'W-506' (GND – FL500) [source: FAACIFP18].
+
+Recommendation: Reroute around W-506, adjust altitude outside GND – FL500, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.</description>
+        <Point>
+          <coordinates>-68.197926,40.234179,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] AIRSPACE_W_INTERSECT</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 13 (ZIBUT → KLFIX, 13–40000 ft) intersects Warning airspace 'W-387B' (FL240 – UNLTD) [source: FAACIFP18].
+
+Recommendation: Reroute around W-387B, adjust altitude outside FL240 – UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.</description>
+        <Point>
+          <coordinates>-74.599722,37.015303,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] AIRSPACE_W_INTERSECT</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 13 (ZIBUT → KLFIX, 13–40000 ft) intersects Warning airspace 'W-387A' (GND – 23999 ft MSL) [source: FAACIFP18].
+
+Recommendation: Reroute around W-387A, adjust altitude outside GND – 23999 ft MSL, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.</description>
+        <Point>
+          <coordinates>-74.599722,37.015303,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[ERROR] AIRSPACE_W_INTERSECT</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 13 (ZIBUT → KLFIX, 13–40000 ft) intersects Warning airspace 'W-386' (GND – UNLTD) [source: FAACIFP18].
+
+Recommendation: Reroute around W-386, adjust altitude outside GND – UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.</description>
+        <Point>
+          <coordinates>-75.079903,37.033731,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] NAT_ALT_BELOW_FL430</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 7 (N2307 → N2308) cruises at 40000 ft in NAT operations (CZQX), below the recommended FL430 (43000 ft) to stay well above the tracks.
+
+Recommendation: Request FL430 (43000 ft) or higher for NAT operations.</description>
+        <Point>
+          <coordinates>-46.869231,45.833906,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] NAT_ALT_BELOW_FL430</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 8 (N2308 → N2309) cruises at 40000 ft in NAT operations (CZQX), below the recommended FL430 (43000 ft) to stay well above the tracks.
+
+Recommendation: Request FL430 (43000 ft) or higher for NAT operations.</description>
+        <Point>
+          <coordinates>-40.903080,54.707740,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] NAT_ALT_BELOW_FL430</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 9 (N2309 → N2310) cruises at 40000 ft in NAT operations (CZQX), below the recommended FL430 (43000 ft) to stay well above the tracks.
+
+Recommendation: Request FL430 (43000 ft) or higher for NAT operations.</description>
+        <Point>
+          <coordinates>-44.886741,54.247732,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] NAT_ALT_BELOW_FL430</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 10 (N2310 → OMSAT) cruises at 40000 ft in NAT operations (CZQX), below the recommended FL430 (43000 ft) to stay well above the tracks.
+
+Recommendation: Request FL430 (43000 ft) or higher for NAT operations.</description>
+        <Point>
+          <coordinates>-48.634555,48.292003,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] ALT_HEMISPHERIC_RULE</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 2 (ZIBUT → N2303) flies eastbound (72°T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).
+
+Recommendation: Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.</description>
+        <Point>
+          <coordinates>-70.472552,37.471982,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] ALT_HEMISPHERIC_RULE</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 3 (N2303 → DOVEY) flies eastbound (17°T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).
+
+Recommendation: Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.</description>
+        <Point>
+          <coordinates>-67.638552,39.559732,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] ALT_HEMISPHERIC_RULE</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 4 (DOVEY → N2305) flies eastbound (16°T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).
+
+Recommendation: Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.</description>
+        <Point>
+          <coordinates>-65.205478,45.133599,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] ALT_HEMISPHERIC_RULE</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 5 (N2305 → GRUPI) flies eastbound (148°T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).
+
+Recommendation: Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.</description>
+        <Point>
+          <coordinates>-61.124644,46.508599,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] ALT_HEMISPHERIC_RULE</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 6 (GRUPI → N2307) flies eastbound (146°T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).
+
+Recommendation: Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.</description>
+        <Point>
+          <coordinates>-57.637504,42.515228,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] ALT_HEMISPHERIC_RULE</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 7 (N2307 → N2308) flies eastbound (48°T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).
+
+Recommendation: Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.</description>
+        <Point>
+          <coordinates>-46.869231,45.833906,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] SPEED_EXCEEDS_ENVELOPE</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 1 (KLFIX → ZIBUT) implies 706 kts, exceeding platform limit (~552 kts).
+
+Recommendation: Check leg timing, distance, or aircraft platform selection.</description>
+        <Point>
+          <coordinates>-74.514000,37.012233,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] LEG_TOO_LONG</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 4 (DOVEY → N2305) is 506.2 NM, 70 min — exceeds ~1 hr / ~450 NM waypoint spacing guidance.
+
+Recommendation: Add intermediate waypoints roughly every ~450 NM / 1 hr (aircraft flies great-circle routing between points; add closer points if a specific track is required).</description>
+        <Point>
+          <coordinates>-65.205478,45.133599,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] LEG_TOO_LONG</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 7 (N2307 → N2308) is 973.8 NM, 128 min — exceeds ~1 hr / ~450 NM waypoint spacing guidance.
+
+Recommendation: Add intermediate waypoints roughly every ~450 NM / 1 hr (aircraft flies great-circle routing between points; add closer points if a specific track is required).</description>
+        <Point>
+          <coordinates>-46.869231,45.833906,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] LEG_TOO_LONG</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 8 (N2308 → N2309) is 563.1 NM, 77 min — exceeds ~1 hr / ~450 NM waypoint spacing guidance.
+
+Recommendation: Add intermediate waypoints roughly every ~450 NM / 1 hr (aircraft flies great-circle routing between points; add closer points if a specific track is required).</description>
+        <Point>
+          <coordinates>-40.903080,54.707740,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] LEG_TOO_LONG</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 9 (N2309 → N2310) is 561.3 NM, 67 min — exceeds ~1 hr / ~450 NM waypoint spacing guidance.
+
+Recommendation: Add intermediate waypoints roughly every ~450 NM / 1 hr (aircraft flies great-circle routing between points; add closer points if a specific track is required).</description>
+        <Point>
+          <coordinates>-44.886741,54.247732,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] LEG_TOO_LONG</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Leg 11 (OMSAT → DOVEY) is 736.4 NM, 92 min — exceeds ~1 hr / ~450 NM waypoint spacing guidance.
+
+Recommendation: Add intermediate waypoints roughly every ~450 NM / 1 hr (aircraft flies great-circle routing between points; add closer points if a specific track is required).</description>
+        <Point>
+          <coordinates>-59.500000,44.058333,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>[WARNING] CLIMB_BUFFER_MARGINAL</name>
+        <styleUrl>#warnStyle</styleUrl>
+        <description>Departure climb reaches 40000 ft at ZIBUT 15.1 min (UTC) after departure — slightly below the recommended 20–30 min buffer.
+
+Recommendation: Confirm aircraft climb performance or allow 20–30 min to reach cruise.</description>
+        <Point>
+          <coordinates>-72.668000,36.941167,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>FIR Crossings</name>
+      <Placemark>
+        <name>FIR KZDC -&gt; KZNY</name>
+        <styleUrl>#okStyle</styleUrl>
+        <description>Leg 2
+Nearest WP: ZIBUT (0.1 NM)
+Named WP present: True</description>
+        <Point>
+          <coordinates>-72.666667,36.941489,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR KZNY -&gt; OUT</name>
+        <styleUrl>#okStyle</styleUrl>
+        <description>Leg 3
+Nearest WP: DOVEY (0.0 NM)
+Named WP present: True</description>
+        <Point>
+          <coordinates>-67.000000,41.116667,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR OUT -&gt; KZNY</name>
+        <styleUrl>#okStyle</styleUrl>
+        <description>Leg 4
+Nearest WP: DOVEY (0.0 NM)
+Named WP present: True</description>
+        <Point>
+          <coordinates>-67.000000,41.116667,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR KZNY -&gt; CZQM</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 4
+Nearest WP: DOVEY (53.5 NM)
+Named WP present: False
+Suggested FAACIFP18 Fix: VITOL (19.9 NM)</description>
+        <Point>
+          <coordinates>-66.623271,41.959952,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Suggested: VITOL</name>
+        <styleUrl>#sugStyle</styleUrl>
+        <description>Published FAACIFP18 fix VITOL, 19.9 NM from FIR crossing.</description>
+        <Point>
+          <coordinates>-67.000000,41.783333,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR CZQM -&gt; CZUL</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 4
+Nearest WP: N2305 (70.6 NM)
+Named WP present: False</description>
+        <Point>
+          <coordinates>-63.914079,48.024319,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR CZUL -&gt; CZQM</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 5
+Nearest WP: N2305 (57.0 NM)
+Named WP present: False</description>
+        <Point>
+          <coordinates>-62.697897,48.326561,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR CZQM -&gt; KZNY</name>
+        <styleUrl>#okStyle</styleUrl>
+        <description>Leg 6
+Nearest WP: GRUPI (1.1 NM)
+Named WP present: True</description>
+        <Point>
+          <coordinates>-58.825225,43.851915,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR KZNY -&gt; CZQX</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 7
+Nearest WP: OMSAT (186.7 NM)
+Named WP present: False</description>
+        <Point>
+          <coordinates>-48.577614,45.000000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR CZQX -&gt; BGGL</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 8
+Nearest WP: N2309 (27.1 NM)
+Named WP present: False</description>
+        <Point>
+          <coordinates>-44.151880,58.500000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR BGGL -&gt; CZQX</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 9
+Nearest WP: N2309 (24.8 NM)
+Named WP present: False</description>
+        <Point>
+          <coordinates>-44.538107,58.500000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR CZQX -&gt; CZQM</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 11
+Nearest WP: GRUPI (136.4 NM)
+Named WP present: False
+Suggested FAACIFP18 Fix: PEPRA (21.9 NM)</description>
+        <Point>
+          <coordinates>-56.357376,45.290940,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Suggested: PEPRA</name>
+        <styleUrl>#sugStyle</styleUrl>
+        <description>Published FAACIFP18 fix PEPRA, 21.9 NM from FIR crossing.</description>
+        <Point>
+          <coordinates>-56.231667,44.937222,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR CZQM -&gt; KZNY</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Leg 11
+Nearest WP: GRUPI (136.6 NM)
+Named WP present: False
+Suggested FAACIFP18 Fix: GAYBL (20.8 NM)</description>
+        <Point>
+          <coordinates>-61.813393,43.150970,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Suggested: GAYBL</name>
+        <styleUrl>#sugStyle</styleUrl>
+        <description>Published FAACIFP18 fix GAYBL, 20.8 NM from FIR crossing.</description>
+        <Point>
+          <coordinates>-62.000000,42.833333,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR KZNY -&gt; OUT</name>
+        <styleUrl>#okStyle</styleUrl>
+        <description>Leg 11
+Nearest WP: DOVEY (0.0 NM)
+Named WP present: True</description>
+        <Point>
+          <coordinates>-67.000000,41.116667,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR OUT -&gt; KZNY</name>
+        <styleUrl>#okStyle</styleUrl>
+        <description>Leg 12
+Nearest WP: DOVEY (0.0 NM)
+Named WP present: True</description>
+        <Point>
+          <coordinates>-67.000000,41.116667,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>FIR KZNY -&gt; KZDC</name>
+        <styleUrl>#okStyle</styleUrl>
+        <description>Leg 12
+Nearest WP: ZIBUT (0.1 NM)
+Named WP present: True</description>
+        <Point>
+          <coordinates>-72.666667,36.942149,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Intersected Airspaces</name>
+      <Placemark>
+        <name>W-387B (W)</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Type: W
+Altitude: FL240 – UNLTD
+Status: PUBLISHED
+Source: FAACIFP18</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-74.599722,37.081667,0 -72.666111,37.227778,0 -72.666111,36.702500,0 -74.599722,36.787778,0 -74.599722,37.081667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>W-387A (W)</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Type: W
+Altitude: GND – 23999 ft MSL
+Status: PUBLISHED
+Source: FAACIFP18</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-74.599722,37.081667,0 -72.666389,37.227778,0 -72.666111,36.702500,0 -74.599722,36.787778,0 -74.599722,37.081667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>W-386 (W)</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Type: W
+Altitude: GND – UNLTD
+Status: PUBLISHED
+Source: FAACIFP18</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-74.616389,38.750000,0 -74.333333,38.750000,0 -73.008333,37.950000,0 -72.666667,37.227500,0 -75.500000,37.000000,0 -75.500000,37.133611,0 -75.500000,37.713444,0 -75.497194,37.716500,0 -75.490139,37.726694,0 -75.474306,37.752722,0 -75.465806,37.768750,0 -75.453972,37.782500,0 -75.443611,37.792500,0 -75.434306,37.804306,0 -75.417194,37.820056,0 -75.397889,37.812444,0 -75.383639,37.809222,0 -75.366861,37.808389,0 -75.349500,37.810889,0 -75.334333,37.816083,0 -75.319667,37.823944,0 -75.311333,37.830917,0 -75.296194,37.847694,0 -75.279583,37.871306,0 -75.244556,37.929222,0 -75.208472,37.974639,0 -75.199111,37.987861,0 -75.188167,38.000639,0 -75.165167,38.031250,0 -75.144750,38.060361,0 -75.130611,38.084389,0 -75.118472,38.110806,0 -75.097722,38.169028,0 -75.085417,38.198667,0 -75.054417,38.260111,0 -75.048583,38.276139,0 -75.046694,38.283806,0 -75.037472,38.290417,0 -75.029556,38.299000,0 -75.024139,38.308556,0 -75.021417,38.318500,0 -75.008389,38.349861,0 -74.993778,38.397778,0 -74.989583,38.419000,0 -74.983056,38.425000,0 -74.733056,38.654167,0 -74.616389,38.750000,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>W-105A (W)</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Type: W
+Altitude: GND – FL500
+Status: PUBLISHED
+Source: FAACIFP18</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-72.781389,40.198611,0 -72.332778,40.566667,0 -71.999444,40.633333,0 -71.999444,40.733333,0 -70.380833,41.114444,0 -70.329722,41.090556,0 -70.266667,41.076389,0 -70.236111,41.061944,0 -70.216944,41.055833,0 -70.156667,41.042222,0 -70.086667,41.041389,0 -70.023889,41.042778,0 -70.004167,41.043889,0 -70.000000,41.041667,0 -69.391111,40.663889,0 -69.106389,40.446111,0 -68.497222,39.966667,0 -71.562778,39.645000,0 -72.781389,40.198611,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>W-506 (W)</name>
+        <styleUrl>#errStyle</styleUrl>
+        <description>Type: W
+Altitude: GND – FL500
+Status: PUBLISHED
+Source: FAACIFP18</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-69.466111,41.000000,0 -67.999444,41.000000,0 -67.999444,40.116944,0 -69.099444,40.766667,0 -69.466111,41.000000,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

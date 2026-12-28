@@ -43,7 +43,11 @@ def format_terminal_summary(report: CheckReport, verbose: bool = True) -> str:
                 pub = " [FAACIFP18]"
             elif c.is_published_fix is False:
                 pub = " [UNPUBLISHED]"
-            sug = f" | Suggest: {c.suggested_fix[0]} ({c.suggested_fix[3]:.1f} NM)" if c.suggested_fix else ""
+            sug = (
+                f" | Suggest: {c.suggested_fix[0]} ({c.suggested_fix[1]:.4f}, {c.suggested_fix[2]:.4f}; {c.suggested_fix[3]:.1f} NM)"
+                if c.suggested_fix
+                else f" | Boundary: ({c.lat:.4f}, {c.lon:.4f})"
+            )
             lines.append(
                 f"  - Leg {c.leg_index + 1}: {c.from_fir or 'OUT'} -> {c.to_fir or 'OUT'} @ ({c.lat:.4f}, {c.lon:.4f}) "
                 f"| Nearest WP: {c.nearest_wp_name} ({c.nearest_wp_dist_nm:.1f} NM) [{tag}]{pub}{sug}"
@@ -111,7 +115,11 @@ def format_markdown(report: CheckReport) -> str:
         ])
         for c in report.fir_crossings:
             pub = "Yes" if c.is_published_fix is True else ("No" if c.is_published_fix is False else "N/A")
-            sug = f"{c.suggested_fix[0]} ({c.suggested_fix[3]:.1f} NM)" if c.suggested_fix else "—"
+            sug = (
+                f"`{c.suggested_fix[0]}` (`{c.suggested_fix[1]:.4f}, {c.suggested_fix[2]:.4f}`; {c.suggested_fix[3]:.1f} NM)"
+                if c.suggested_fix
+                else f"`{c.lat:.4f}, {c.lon:.4f}`"
+            )
             md.append(
                 f"| {c.leg_index + 1} | `{c.from_fir or 'OUT'} → {c.to_fir or 'OUT'}` | "
                 f"`{c.lat:.4f}, {c.lon:.4f}` | `{c.nearest_wp_name}` | "

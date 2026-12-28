@@ -219,17 +219,37 @@ def run_fir_check(
         )
         crossings.append(crossing)
 
+        def _fmt_dm(deg: float, is_lat: bool) -> str:
+            hem = ("N" if deg >= 0 else "S") if is_lat else ("E" if deg >= 0 else "W")
+            a = abs(deg)
+            d = int(a)
+            m = (a - d) * 60.0
+            w = 2 if is_lat else 3
+            return f"{hem}{d:0{w}d} {m:04.1f}"
+
+        def _paste_str(ident: str, la: float, lo: float) -> str:
+            return (
+                f"Paste into Excel -> Lat: {la:.4f}, Lon: {lo:.4f}, WP: {ident} "
+                f"({_fmt_dm(la, True)}, {_fmt_dm(lo, False)})"
+            )
+
         pair_desc = f"{from_code or 'OUTSIDE'} → {to_code or 'OUTSIDE'}"
         if not within_tol:
-            rec = (
-                f"Insert a named waypoint at {clat:.4f}, {clon:.4f} (within {config.fir_wp_tolerance_nm:.1f} NM of FIR boundary)."
-            )
             if suggested:
-                rec += f" Nearest FAACIFP18 fix: {suggested[0]} ({suggested[3]:.1f} NM away)."
+                sid, slat, slon, sdist = suggested
+                rec = (
+                    f"Insert published FAACIFP18 fix {sid} ({sdist:.1f} NM from FIR boundary). "
+                    + _paste_str(sid, slat, slon)
+                )
+            else:
+                rec = (
+                    f"Insert a named waypoint within {config.fir_wp_tolerance_nm:.1f} NM of FIR boundary. "
+                    + _paste_str("<5-CHAR-FIX>", clat, clon)
+                )
             findings.append(
                 Finding(
                     check_id="fir",
-                    severity=Severity.ERROR,
+                    severity=Severity.WARNING,
                     code="FIR_MISSING_WAYPOINT",
                     message=(
                         f"Leg {leg_idx + 1} crosses FIR boundary ({pair_desc}) without a waypoint "
@@ -244,16 +264,21 @@ def run_fir_check(
                 )
             )
         elif not has_named:
-            rec = (
-                f"Rename waypoint {best_wp.display_name} to an approved named/published FIR-crossing fix "
-                f"(auto-generated or blank names are not accepted for ATC FIR handoffs)."
-            )
             if suggested:
-                rec += f" Nearest FAACIFP18 fix: {suggested[0]} ({suggested[3]:.1f} NM away)."
+                sid, slat, slon, sdist = suggested
+                rec = (
+                    f"Rename waypoint {best_wp.display_name} to published fix {sid} ({sdist:.1f} NM away). "
+                    + _paste_str(sid, slat, slon)
+                )
+            else:
+                rec = (
+                    f"Rename waypoint {best_wp.display_name} to an approved named/published FIR-crossing fix. "
+                    + _paste_str("<5-CHAR-FIX>", best_wp.lat if best_wp else clat, best_wp.lon if best_wp else clon)
+                )
             findings.append(
                 Finding(
                     check_id="fir",
-                    severity=Severity.ERROR,
+                    severity=Severity.WARNING,
                     code="FIR_UNNAMED_WAYPOINT",
                     message=(
                         f"FIR boundary crossing ({pair_desc}) on leg {leg_idx + 1} uses blank or generic "
@@ -270,7 +295,8 @@ def run_fir_check(
         elif is_pub is False:
             rec = f"Verify '{best_wp.name}' is an approved ICAO/ATC reporting point."
             if suggested:
-                rec += f" Nearest published FAACIFP18 fix: {suggested[0]} ({suggested[3]:.1f} NM away)."
+                sid, slat, slon, sdist = suggested
+                rec += f" Nearest published FAACIFP18 fix: {sid} ({sdist:.1f} NM away). " + _paste_str(sid, slat, slon)
             findings.append(
                 Finding(
                     check_id="fir",

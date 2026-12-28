@@ -1,0 +1,1344 @@
+{
+  "status": "FAIL",
+  "timestamp_utc": "2026-12-28T19:28:41Z",
+  "summary": {
+    "errors": 16,
+    "warnings": 35,
+    "info": 12,
+    "fir_crossings": 15,
+    "intersected_airspaces": 5,
+    "checks_run": [
+      "waypoints",
+      "fir",
+      "airspace",
+      "altitude",
+      "physics",
+      "airport",
+      "dropsonde"
+    ]
+  },
+  "flight_plan": {
+    "name": "N777",
+    "source_path": "/home/antigravity/upload/3dea3468-98fc-4901-9725-d7234533b96f/101023_NURTURE_Day-1-i4fmze.xlsx",
+    "source_format": "excel",
+    "sheet_name": "N777",
+    "date_str": "2026-10-23",
+    "campaign": "NURTURE2027",
+    "platform": "b777",
+    "waypoint_count": 14,
+    "leg_count": 13,
+    "total_dist_nm": 5349.71,
+    "total_dist_km": 9907.66,
+    "total_time_min": 696.08,
+    "max_alt_ft": 40000.0
+  },
+  "data_sources": {
+    "moving_lines": "/home/antigravity/flightplan_checker/vendor_fp/movinglines",
+    "firs": "firs.kmz (385 FIRs)",
+    "faacifp18": "FAACIFP18 (48138 fix keys, 13321 airports)",
+    "faacifp18_sua": "1545 UR zones (R/W/P/A/M/U)",
+    "canadian_class_f": "198 zones"
+  },
+  "fir_crossings": [
+    {
+      "leg_index": 1,
+      "lat": 36.94148928421928,
+      "lon": -72.666667,
+      "from_fir": "KZDC",
+      "to_fir": "KZNY",
+      "direction": "CROSS",
+      "nearest_wp_index": 1,
+      "nearest_wp_name": "ZIBUT",
+      "nearest_wp_dist_nm": 0.07,
+      "has_named_waypoint": true,
+      "is_published_fix": true,
+      "suggested_fix": null
+    },
+    {
+      "leg_index": 2,
+      "lat": 41.11666699368664,
+      "lon": -67.0,
+      "from_fir": "KZNY",
+      "to_fir": null,
+      "direction": "EXIT",
+      "nearest_wp_index": 3,
+      "nearest_wp_name": "DOVEY",
+      "nearest_wp_dist_nm": 0.0,
+      "has_named_waypoint": true,
+      "is_published_fix": true,
+      "suggested_fix": null
+    },
+    {
+      "leg_index": 3,
+      "lat": 41.11666699368664,
+      "lon": -67.0,
+      "from_fir": null,
+      "to_fir": "KZNY",
+      "direction": "ENTER",
+      "nearest_wp_index": 3,
+      "nearest_wp_name": "DOVEY",
+      "nearest_wp_dist_nm": 0.0,
+      "has_named_waypoint": true,
+      "is_published_fix": true,
+      "suggested_fix": null
+    },
+    {
+      "leg_index": 3,
+      "lat": 41.959952208601,
+      "lon": -66.62327120050965,
+      "from_fir": "KZNY",
+      "to_fir": "CZQM",
+      "direction": "CROSS",
+      "nearest_wp_index": 3,
+      "nearest_wp_name": "DOVEY",
+      "nearest_wp_dist_nm": 53.45,
+      "has_named_waypoint": false,
+      "is_published_fix": null,
+      "suggested_fix": [
+        "VITOL",
+        41.78333333333333,
+        -67.0,
+        19.903225516618775
+      ]
+    },
+    {
+      "leg_index": 3,
+      "lat": 48.024318563094134,
+      "lon": -63.91407932095099,
+      "from_fir": "CZQM",
+      "to_fir": "CZUL",
+      "direction": "CROSS",
+      "nearest_wp_index": 4,
+      "nearest_wp_name": "N2305",
+      "nearest_wp_dist_nm": 70.59,
+      "has_named_waypoint": false,
+      "is_published_fix": null,
+      "suggested_fix": null
+    },
+    {
+      "leg_index": 4,
+      "lat": 48.326560672681005,
+      "lon": -62.697896962345894,
+      "from_fir": "CZUL",
+      "to_fir": "CZQM",
+      "direction": "CROSS",
+      "nearest_wp_index": 4,
+      "nearest_wp_name": "N2305",
+      "nearest_wp_dist_nm": 57.02,
+      "has_named_waypoint": false,
+      "is_published_fix": null,
+      "suggested_fix": null
+    },
+    {
+      "leg_index": 5,
+      "lat": 43.8519147652378,
+      "lon": -58.825224815924486,
+      "from_fir": "CZQM",
+      "to_fir": "KZNY",
+      "direction": "CROSS",
+      "nearest_wp_index": 5,
+      "nearest_wp_name": "GRUPI",
+      "nearest_wp_dist_nm": 1.05,
+      "has_named_waypoint": true,
+      "is_published_fix": null,
+      "suggested_fix": null
+    },
+    {
+      "leg_index": 6,
+      "lat": 45.0,
+      "lon": -48.57761424356191,
+      "from_fir": "KZNY",
+      "to_fir": "CZQX",
+      "direction": "CROSS",
+      "nearest_wp_index": 10,
+      "nearest_wp_name": "OMSAT",
+      "nearest_wp_dist_nm": 186.71,
+      "has_named_waypoint": false,
+      "is_published_fix": null,
+      "suggested_fix": null
+    },
+    {
+      "leg_index": 7,
+      "lat": 58.5,
+      "lon": -44.1518798113192,
+      "from_fir": "CZQX",
+      "to_fir": "BGGL",
+      "direction": "CROSS",
+      "nearest_wp_index": 8,
+      "nearest_wp_name": "N2309",
+      "nearest_wp_dist_nm": 27.07,
+      "has_named_waypoint": false,
+      "is_published_fix": null,
+      "suggested_fix": null
+    },
+    {
+      "leg_index": 8,
+      "lat": 58.5,
+      "lon": -44.53810650592275,
+      "from_fir": "BGGL",
+      "to_fir": "CZQX",
+      "direction": "CROSS",
+      "nearest_wp_index": 8,
+      "nearest_wp_name": "N2309",
+      "nearest_wp_dist_nm": 24.75,
+      "has_named_waypoint": false,
+      "is_published_fix": null,
+      "suggested_fix": null
+    },
+    {
+      "leg_index": 10,
+      "lat": 45.29094026862593,
+      "lon": -56.35737632066547,
+      "from_fir": "CZQX",
+      "to_fir": "CZQM",
+      "direction": "CROSS",
+      "nearest_wp_index": 5,
+      "nearest_wp_name": "GRUPI",
+      "nearest_wp_dist_nm": 136.41,
+      "has_named_waypoint": false,
+      "is_published_fix": null,
+      "suggested_fix": [
+        "PEPRA",
+        44.93722222222222,
+        -56.23166666666667,
+        21.895159824290808
+      ]
+    },
+    {
+      "leg_index": 10,
+      "lat": 43.150969500658036,
+      "lon": -61.813392749918066,
+      "from_fir": "CZQM",
+      "to_fir": "KZNY",
+      "direction": "CROSS",
+      "nearest_wp_index": 5,
+      "nearest_wp_name": "GRUPI",
+      "nearest_wp_dist_nm": 136.63,
+      "has_named_waypoint": false,
+      "is_published_fix": null,
+      "suggested_fix": [
+        "GAYBL",
+        42.833333333333336,
+        -62.0,
+        20.7572734488479
+      ]
+    },
+    {
+      "leg_index": 10,
+      "lat": 41.11666699368664,
+      "lon": -67.0,
+      "from_fir": "KZNY",
+      "to_fir": null,
+      "direction": "EXIT",
+      "nearest_wp_index": 3,
+      "nearest_wp_name": "DOVEY",
+      "nearest_wp_dist_nm": 0.0,
+      "has_named_waypoint": true,
+      "is_published_fix": true,
+      "suggested_fix": null
+    },
+    {
+      "leg_index": 11,
+      "lat": 41.11666699368664,
+      "lon": -67.0,
+      "from_fir": null,
+      "to_fir": "KZNY",
+      "direction": "ENTER",
+      "nearest_wp_index": 3,
+      "nearest_wp_name": "DOVEY",
+      "nearest_wp_dist_nm": 0.0,
+      "has_named_waypoint": true,
+      "is_published_fix": true,
+      "suggested_fix": null
+    },
+    {
+      "leg_index": 11,
+      "lat": 36.94214898554935,
+      "lon": -72.666667,
+      "from_fir": "KZNY",
+      "to_fir": "KZDC",
+      "direction": "CROSS",
+      "nearest_wp_index": 1,
+      "nearest_wp_name": "ZIBUT",
+      "nearest_wp_dist_nm": 0.09,
+      "has_named_waypoint": true,
+      "is_published_fix": true,
+      "suggested_fix": null
+    }
+  ],
+  "intersected_airspaces": [
+    {
+      "name": "W-387B",
+      "type": "W",
+      "lower_ft": 24000.0,
+      "upper_ft": null,
+      "altitude": "FL240 \u2013 UNLTD",
+      "status": "PUBLISHED",
+      "source": "FAACIFP18"
+    },
+    {
+      "name": "W-387A",
+      "type": "W",
+      "lower_ft": 0.0,
+      "upper_ft": 23999.0,
+      "altitude": "GND \u2013 23999 ft MSL",
+      "status": "PUBLISHED",
+      "source": "FAACIFP18"
+    },
+    {
+      "name": "W-386",
+      "type": "W",
+      "lower_ft": 0.0,
+      "upper_ft": null,
+      "altitude": "GND \u2013 UNLTD",
+      "status": "PUBLISHED",
+      "source": "FAACIFP18"
+    },
+    {
+      "name": "W-105A",
+      "type": "W",
+      "lower_ft": 0.0,
+      "upper_ft": 50000.0,
+      "altitude": "GND \u2013 FL500",
+      "status": "PUBLISHED",
+      "source": "FAACIFP18"
+    },
+    {
+      "name": "W-506",
+      "type": "W",
+      "lower_ft": 0.0,
+      "upper_ft": 50000.0,
+      "altitude": "GND \u2013 FL500",
+      "status": "PUBLISHED",
+      "source": "FAACIFP18"
+    }
+  ],
+  "findings": [
+    {
+      "check_id": "waypoints",
+      "severity": "INFO",
+      "code": "WP_COORD_NOT_WHOLE_MINUTE",
+      "message": "Waypoint KLFIX is not rounded to the nearest whole minute (DDD MM).",
+      "leg_index": null,
+      "wp_index": 0,
+      "lat": 37.0833,
+      "lon": -76.36,
+      "alt_ft": null,
+      "recommendation": "Consider rounding to nearest whole minute (DDD MM) for easier ATC coordination unless exact precision is required.",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "WARNING",
+      "code": "WP_ALIAS_FOR_PUBLISHED_FIX",
+      "message": "Waypoint 'KLFIX' is 0.04 NM from published AIRPORT 'KLFI' \u2014 do not give named ATC waypoints an alternate name.",
+      "leg_index": null,
+      "wp_index": 0,
+      "lat": 37.0833,
+      "lon": -76.36,
+      "alt_ft": null,
+      "recommendation": "Use the published identifier 'KLFI' directly and annotate it on the routing sheet.",
+      "details": {
+        "published_ident": "KLFI",
+        "dist_nm": 0.04
+      }
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "WARNING",
+      "code": "WP_COORD_NOT_TENTH_MIN",
+      "message": "Waypoint N2303 (38.0028, -68.2771) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.",
+      "leg_index": null,
+      "wp_index": 2,
+      "lat": 38.002797198007876,
+      "lon": -68.27710446890053,
+      "alt_ft": null,
+      "recommendation": "Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "ERROR",
+      "code": "WP_FORBIDDEN_INITIAL_LETTER",
+      "message": "Waypoint name 'N2303' starts with 'N' \u2014 custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.",
+      "leg_index": null,
+      "wp_index": 2,
+      "lat": 38.002797198007876,
+      "lon": -68.27710446890053,
+      "alt_ft": null,
+      "recommendation": "Rename 'N2303' so it does not start with N, S, E, W, or H (and keep unique per flight).",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "WARNING",
+      "code": "WP_COORD_NOT_TENTH_MIN",
+      "message": "Waypoint N2305 (49.1505, -63.4110) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.",
+      "leg_index": null,
+      "wp_index": 4,
+      "lat": 49.150531042199205,
+      "lon": -63.41095574221329,
+      "alt_ft": null,
+      "recommendation": "Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "ERROR",
+      "code": "WP_FORBIDDEN_INITIAL_LETTER",
+      "message": "Waypoint name 'N2305' starts with 'N' \u2014 custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.",
+      "leg_index": null,
+      "wp_index": 4,
+      "lat": 49.150531042199205,
+      "lon": -63.41095574221329,
+      "alt_ft": null,
+      "recommendation": "Rename 'N2305' so it does not start with N, S, E, W, or H (and keep unique per flight).",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "INFO",
+      "code": "WP_COORD_NOT_WHOLE_MINUTE",
+      "message": "Waypoint GRUPI is not rounded to the nearest whole minute (DDD MM).",
+      "leg_index": null,
+      "wp_index": 5,
+      "lat": 43.866666994876965,
+      "lon": -58.83833299999999,
+      "alt_ft": null,
+      "recommendation": "Consider rounding to nearest whole minute (DDD MM) for easier ATC coordination unless exact precision is required.",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "WARNING",
+      "code": "WP_COORD_NOT_TENTH_MIN",
+      "message": "Waypoint N2307 (41.1638, -56.4367) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.",
+      "leg_index": null,
+      "wp_index": 6,
+      "lat": 41.163788811949864,
+      "lon": -56.43667402219856,
+      "alt_ft": null,
+      "recommendation": "Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "ERROR",
+      "code": "WP_FORBIDDEN_INITIAL_LETTER",
+      "message": "Waypoint name 'N2307' starts with 'N' \u2014 custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.",
+      "leg_index": null,
+      "wp_index": 6,
+      "lat": 41.163788811949864,
+      "lon": -56.43667402219856,
+      "alt_ft": null,
+      "recommendation": "Rename 'N2307' so it does not start with N, S, E, W, or H (and keep unique per flight).",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "WARNING",
+      "code": "WP_COORD_NOT_TENTH_MIN",
+      "message": "Waypoint N2308 (50.5040, -37.3018) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.",
+      "leg_index": null,
+      "wp_index": 7,
+      "lat": 50.504023806410444,
+      "lon": -37.30178765394049,
+      "alt_ft": null,
+      "recommendation": "Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "ERROR",
+      "code": "WP_FORBIDDEN_INITIAL_LETTER",
+      "message": "Waypoint name 'N2308' starts with 'N' \u2014 custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.",
+      "leg_index": null,
+      "wp_index": 7,
+      "lat": 50.504023806410444,
+      "lon": -37.30178765394049,
+      "alt_ft": null,
+      "recommendation": "Rename 'N2308' so it does not start with N, S, E, W, or H (and keep unique per flight).",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "WARNING",
+      "code": "WP_COORD_NOT_TENTH_MIN",
+      "message": "Waypoint N2309 (58.9115, -44.5044) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.",
+      "leg_index": null,
+      "wp_index": 8,
+      "lat": 58.91145714936221,
+      "lon": -44.50437203036846,
+      "alt_ft": null,
+      "recommendation": "Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "ERROR",
+      "code": "WP_FORBIDDEN_INITIAL_LETTER",
+      "message": "Waypoint name 'N2309' starts with 'N' \u2014 custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.",
+      "leg_index": null,
+      "wp_index": 8,
+      "lat": 58.91145714936221,
+      "lon": -44.50437203036846,
+      "alt_ft": null,
+      "recommendation": "Rename 'N2309' so it does not start with N, S, E, W, or H (and keep unique per flight).",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "WARNING",
+      "code": "WP_COORD_NOT_TENTH_MIN",
+      "message": "Waypoint N2310 (49.5840, -45.2691) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.",
+      "leg_index": null,
+      "wp_index": 9,
+      "lat": 49.58400603821507,
+      "lon": -45.26910943250277,
+      "alt_ft": null,
+      "recommendation": "Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "ERROR",
+      "code": "WP_FORBIDDEN_INITIAL_LETTER",
+      "message": "Waypoint name 'N2310' starts with 'N' \u2014 custom waypoint names must not begin with cardinal directions (N, S, E, W) or H.",
+      "leg_index": null,
+      "wp_index": 9,
+      "lat": 49.58400603821507,
+      "lon": -45.26910943250277,
+      "alt_ft": null,
+      "recommendation": "Rename 'N2310' so it does not start with N, S, E, W, or H (and keep unique per flight).",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "INFO",
+      "code": "WP_REPEATED_NAME",
+      "message": "Waypoint name 'DOVEY' is repeated at the same location (WP #4 and WP #12).",
+      "leg_index": null,
+      "wp_index": 11,
+      "lat": 41.11666699368664,
+      "lon": -67.0,
+      "alt_ft": null,
+      "recommendation": "Use unique names for distinct coordinates to avoid FMS/ForeFlight import errors.",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "INFO",
+      "code": "WP_REPEATED_NAME",
+      "message": "Waypoint name 'ZIBUT' is repeated at the same location (WP #2 and WP #13).",
+      "leg_index": null,
+      "wp_index": 12,
+      "lat": 36.94116699163567,
+      "lon": -72.668,
+      "alt_ft": null,
+      "recommendation": "Use unique names for distinct coordinates to avoid FMS/ForeFlight import errors.",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "WARNING",
+      "code": "WP_COORD_NOT_TENTH_MIN",
+      "message": "Waypoint KLFIX (37.0829, -76.3605) is not rounded to 0.1 min (DDD MM.M) and will be rounded by pilot/FMS systems.",
+      "leg_index": null,
+      "wp_index": 13,
+      "lat": 37.08287999170834,
+      "lon": -76.3605472,
+      "alt_ft": null,
+      "recommendation": "Round coordinates to nearest whole minute (DDD MM) or at least 0.1 min (DDD MM.M), or use radial/DME for satellite underflights.",
+      "details": {}
+    },
+    {
+      "check_id": "waypoints",
+      "severity": "WARNING",
+      "code": "WP_ALIAS_FOR_PUBLISHED_FIX",
+      "message": "Waypoint 'KLFIX' is 0.00 NM from published AIRPORT 'KLFI' \u2014 do not give named ATC waypoints an alternate name.",
+      "leg_index": null,
+      "wp_index": 13,
+      "lat": 37.08287999170834,
+      "lon": -76.3605472,
+      "alt_ft": null,
+      "recommendation": "Use the published identifier 'KLFI' directly and annotate it on the routing sheet.",
+      "details": {
+        "published_ident": "KLFI",
+        "dist_nm": 0.0
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "INFO",
+      "code": "FIR_CROSSING_OK",
+      "message": "FIR boundary crossing (KZDC \u2192 KZNY) uses named waypoint 'ZIBUT' (0.1 NM from boundary) (verified in FAACIFP18).",
+      "leg_index": 1,
+      "wp_index": 1,
+      "lat": 36.94148928421928,
+      "lon": -72.666667,
+      "alt_ft": null,
+      "recommendation": "",
+      "details": {
+        "from_fir": "KZDC",
+        "to_fir": "KZNY",
+        "wp_name": "ZIBUT"
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "INFO",
+      "code": "FIR_CROSSING_OK",
+      "message": "FIR boundary crossing (KZNY \u2192 OUTSIDE) uses named waypoint 'DOVEY' (0.0 NM from boundary) (verified in FAACIFP18).",
+      "leg_index": 2,
+      "wp_index": 3,
+      "lat": 41.11666699368664,
+      "lon": -67.0,
+      "alt_ft": null,
+      "recommendation": "",
+      "details": {
+        "from_fir": "KZNY",
+        "to_fir": null,
+        "wp_name": "DOVEY"
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "INFO",
+      "code": "FIR_CROSSING_OK",
+      "message": "FIR boundary crossing (OUTSIDE \u2192 KZNY) uses named waypoint 'DOVEY' (0.0 NM from boundary) (verified in FAACIFP18).",
+      "leg_index": 3,
+      "wp_index": 3,
+      "lat": 41.11666699368664,
+      "lon": -67.0,
+      "alt_ft": null,
+      "recommendation": "",
+      "details": {
+        "from_fir": null,
+        "to_fir": "KZNY",
+        "wp_name": "DOVEY"
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "WARNING",
+      "code": "FIR_MISSING_WAYPOINT",
+      "message": "Leg 4 crosses FIR boundary (KZNY \u2192 CZQM) without a waypoint (nearest is DOVEY at 53.4 NM).",
+      "leg_index": 3,
+      "wp_index": 3,
+      "lat": 41.959952208601,
+      "lon": -66.62327120050965,
+      "alt_ft": null,
+      "recommendation": "Insert published FAACIFP18 fix VITOL (19.9 NM from FIR boundary). Paste into Excel -> Lat: 41.7833, Lon: -67.0000, WP: VITOL (N41 47.0, W067 00.0)",
+      "details": {
+        "from_fir": "KZNY",
+        "to_fir": "CZQM",
+        "nearest_wp_dist_nm": 53.45
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "WARNING",
+      "code": "FIR_MISSING_WAYPOINT",
+      "message": "Leg 4 crosses FIR boundary (CZQM \u2192 CZUL) without a waypoint (nearest is N2305 at 70.6 NM).",
+      "leg_index": 3,
+      "wp_index": 4,
+      "lat": 48.024318563094134,
+      "lon": -63.91407932095099,
+      "alt_ft": null,
+      "recommendation": "Insert a named waypoint within 5.0 NM of FIR boundary. Paste into Excel -> Lat: 48.0243, Lon: -63.9141, WP: <5-CHAR-FIX> (N48 01.5, W063 54.8)",
+      "details": {
+        "from_fir": "CZQM",
+        "to_fir": "CZUL",
+        "nearest_wp_dist_nm": 70.59
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "WARNING",
+      "code": "FIR_MISSING_WAYPOINT",
+      "message": "Leg 5 crosses FIR boundary (CZUL \u2192 CZQM) without a waypoint (nearest is N2305 at 57.0 NM).",
+      "leg_index": 4,
+      "wp_index": 4,
+      "lat": 48.326560672681005,
+      "lon": -62.697896962345894,
+      "alt_ft": null,
+      "recommendation": "Insert a named waypoint within 5.0 NM of FIR boundary. Paste into Excel -> Lat: 48.3266, Lon: -62.6979, WP: <5-CHAR-FIX> (N48 19.6, W062 41.9)",
+      "details": {
+        "from_fir": "CZUL",
+        "to_fir": "CZQM",
+        "nearest_wp_dist_nm": 57.02
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "INFO",
+      "code": "FIR_CROSSING_OK",
+      "message": "FIR boundary crossing (CZQM \u2192 KZNY) uses named waypoint 'GRUPI' (1.1 NM from boundary).",
+      "leg_index": 5,
+      "wp_index": 5,
+      "lat": 43.8519147652378,
+      "lon": -58.825224815924486,
+      "alt_ft": null,
+      "recommendation": "",
+      "details": {
+        "from_fir": "CZQM",
+        "to_fir": "KZNY",
+        "wp_name": "GRUPI"
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "WARNING",
+      "code": "FIR_MISSING_WAYPOINT",
+      "message": "Leg 7 crosses FIR boundary (KZNY \u2192 CZQX) without a waypoint (nearest is OMSAT at 186.7 NM).",
+      "leg_index": 6,
+      "wp_index": 10,
+      "lat": 45.0,
+      "lon": -48.57761424356191,
+      "alt_ft": null,
+      "recommendation": "Insert a named waypoint within 5.0 NM of FIR boundary. Paste into Excel -> Lat: 45.0000, Lon: -48.5776, WP: <5-CHAR-FIX> (N45 00.0, W048 34.7)",
+      "details": {
+        "from_fir": "KZNY",
+        "to_fir": "CZQX",
+        "nearest_wp_dist_nm": 186.71
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "WARNING",
+      "code": "FIR_MISSING_WAYPOINT",
+      "message": "Leg 8 crosses FIR boundary (CZQX \u2192 BGGL) without a waypoint (nearest is N2309 at 27.1 NM).",
+      "leg_index": 7,
+      "wp_index": 8,
+      "lat": 58.5,
+      "lon": -44.1518798113192,
+      "alt_ft": null,
+      "recommendation": "Insert a named waypoint within 5.0 NM of FIR boundary. Paste into Excel -> Lat: 58.5000, Lon: -44.1519, WP: <5-CHAR-FIX> (N58 30.0, W044 09.1)",
+      "details": {
+        "from_fir": "CZQX",
+        "to_fir": "BGGL",
+        "nearest_wp_dist_nm": 27.07
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "WARNING",
+      "code": "FIR_MISSING_WAYPOINT",
+      "message": "Leg 9 crosses FIR boundary (BGGL \u2192 CZQX) without a waypoint (nearest is N2309 at 24.8 NM).",
+      "leg_index": 8,
+      "wp_index": 8,
+      "lat": 58.5,
+      "lon": -44.53810650592275,
+      "alt_ft": null,
+      "recommendation": "Insert a named waypoint within 5.0 NM of FIR boundary. Paste into Excel -> Lat: 58.5000, Lon: -44.5381, WP: <5-CHAR-FIX> (N58 30.0, W044 32.3)",
+      "details": {
+        "from_fir": "BGGL",
+        "to_fir": "CZQX",
+        "nearest_wp_dist_nm": 24.75
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "WARNING",
+      "code": "FIR_MISSING_WAYPOINT",
+      "message": "Leg 11 crosses FIR boundary (CZQX \u2192 CZQM) without a waypoint (nearest is GRUPI at 136.4 NM).",
+      "leg_index": 10,
+      "wp_index": 5,
+      "lat": 45.29094026862593,
+      "lon": -56.35737632066547,
+      "alt_ft": null,
+      "recommendation": "Insert published FAACIFP18 fix PEPRA (21.9 NM from FIR boundary). Paste into Excel -> Lat: 44.9372, Lon: -56.2317, WP: PEPRA (N44 56.2, W056 13.9)",
+      "details": {
+        "from_fir": "CZQX",
+        "to_fir": "CZQM",
+        "nearest_wp_dist_nm": 136.41
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "WARNING",
+      "code": "FIR_MISSING_WAYPOINT",
+      "message": "Leg 11 crosses FIR boundary (CZQM \u2192 KZNY) without a waypoint (nearest is GRUPI at 136.6 NM).",
+      "leg_index": 10,
+      "wp_index": 5,
+      "lat": 43.150969500658036,
+      "lon": -61.813392749918066,
+      "alt_ft": null,
+      "recommendation": "Insert published FAACIFP18 fix GAYBL (20.8 NM from FIR boundary). Paste into Excel -> Lat: 42.8333, Lon: -62.0000, WP: GAYBL (N42 50.0, W062 00.0)",
+      "details": {
+        "from_fir": "CZQM",
+        "to_fir": "KZNY",
+        "nearest_wp_dist_nm": 136.63
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "INFO",
+      "code": "FIR_CROSSING_OK",
+      "message": "FIR boundary crossing (KZNY \u2192 OUTSIDE) uses named waypoint 'DOVEY' (0.0 NM from boundary) (verified in FAACIFP18).",
+      "leg_index": 10,
+      "wp_index": 3,
+      "lat": 41.11666699368664,
+      "lon": -67.0,
+      "alt_ft": null,
+      "recommendation": "",
+      "details": {
+        "from_fir": "KZNY",
+        "to_fir": null,
+        "wp_name": "DOVEY"
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "INFO",
+      "code": "FIR_CROSSING_OK",
+      "message": "FIR boundary crossing (OUTSIDE \u2192 KZNY) uses named waypoint 'DOVEY' (0.0 NM from boundary) (verified in FAACIFP18).",
+      "leg_index": 11,
+      "wp_index": 3,
+      "lat": 41.11666699368664,
+      "lon": -67.0,
+      "alt_ft": null,
+      "recommendation": "",
+      "details": {
+        "from_fir": null,
+        "to_fir": "KZNY",
+        "wp_name": "DOVEY"
+      }
+    },
+    {
+      "check_id": "fir",
+      "severity": "INFO",
+      "code": "FIR_CROSSING_OK",
+      "message": "FIR boundary crossing (KZNY \u2192 KZDC) uses named waypoint 'ZIBUT' (0.1 NM from boundary) (verified in FAACIFP18).",
+      "leg_index": 11,
+      "wp_index": 1,
+      "lat": 36.94214898554935,
+      "lon": -72.666667,
+      "alt_ft": null,
+      "recommendation": "",
+      "details": {
+        "from_fir": "KZNY",
+        "to_fir": "KZDC",
+        "wp_name": "ZIBUT"
+      }
+    },
+    {
+      "check_id": "airspace",
+      "severity": "ERROR",
+      "code": "AIRSPACE_W_INTERSECT",
+      "message": "Leg 1 (KLFIX \u2192 ZIBUT, 13\u201340000 ft) intersects Warning airspace 'W-387B' (FL240 \u2013 UNLTD) [source: FAACIFP18].",
+      "leg_index": 0,
+      "wp_index": null,
+      "lat": 36.94116699163567,
+      "lon": -72.668,
+      "alt_ft": 40000.0,
+      "recommendation": "Reroute around W-387B, adjust altitude outside FL240 \u2013 UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.",
+      "details": {
+        "airspace_name": "W-387B",
+        "airspace_type": "W",
+        "airspace_altitude": "FL240 \u2013 UNLTD",
+        "status": "PUBLISHED",
+        "source": "FAACIFP18",
+        "controlling_agency": "FAA NEW YORK ARTCC"
+      }
+    },
+    {
+      "check_id": "airspace",
+      "severity": "ERROR",
+      "code": "AIRSPACE_W_INTERSECT",
+      "message": "Leg 1 (KLFIX \u2192 ZIBUT, 13\u201340000 ft) intersects Warning airspace 'W-387A' (GND \u2013 23999 ft MSL) [source: FAACIFP18].",
+      "leg_index": 0,
+      "wp_index": null,
+      "lat": 36.94116699163567,
+      "lon": -72.668,
+      "alt_ft": 40000.0,
+      "recommendation": "Reroute around W-387A, adjust altitude outside GND \u2013 23999 ft MSL, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.",
+      "details": {
+        "airspace_name": "W-387A",
+        "airspace_type": "W",
+        "airspace_altitude": "GND \u2013 23999 ft MSL",
+        "status": "PUBLISHED",
+        "source": "FAACIFP18",
+        "controlling_agency": "FAA NEW YORK ARTCC"
+      }
+    },
+    {
+      "check_id": "airspace",
+      "severity": "ERROR",
+      "code": "AIRSPACE_W_INTERSECT",
+      "message": "Leg 1 (KLFIX \u2192 ZIBUT, 13\u201340000 ft) intersects Warning airspace 'W-386' (GND \u2013 UNLTD) [source: FAACIFP18].",
+      "leg_index": 0,
+      "wp_index": null,
+      "lat": 37.05019209447635,
+      "lon": -75.5,
+      "alt_ft": 40000.0,
+      "recommendation": "Reroute around W-386, adjust altitude outside GND \u2013 UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.",
+      "details": {
+        "airspace_name": "W-386",
+        "airspace_type": "W",
+        "airspace_altitude": "GND \u2013 UNLTD",
+        "status": "PUBLISHED",
+        "source": "FAACIFP18",
+        "controlling_agency": "FAA NEW YORK ARTCC"
+      }
+    },
+    {
+      "check_id": "airspace",
+      "severity": "ERROR",
+      "code": "AIRSPACE_W_INTERSECT",
+      "message": "Leg 2 (ZIBUT \u2192 N2303, 40000\u201340000 ft) intersects Warning airspace 'W-387B' (FL240 \u2013 UNLTD) [source: FAACIFP18].",
+      "leg_index": 1,
+      "wp_index": null,
+      "lat": 36.94116699163567,
+      "lon": -72.668,
+      "alt_ft": 40000.0,
+      "recommendation": "Reroute around W-387B, adjust altitude outside FL240 \u2013 UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.",
+      "details": {
+        "airspace_name": "W-387B",
+        "airspace_type": "W",
+        "airspace_altitude": "FL240 \u2013 UNLTD",
+        "status": "PUBLISHED",
+        "source": "FAACIFP18",
+        "controlling_agency": "FAA NEW YORK ARTCC"
+      }
+    },
+    {
+      "check_id": "airspace",
+      "severity": "ERROR",
+      "code": "AIRSPACE_W_INTERSECT",
+      "message": "Leg 12 (DOVEY \u2192 ZIBUT, 40000\u201340000 ft) intersects Warning airspace 'W-387B' (FL240 \u2013 UNLTD) [source: FAACIFP18].",
+      "leg_index": 11,
+      "wp_index": null,
+      "lat": 36.94116699163567,
+      "lon": -72.668,
+      "alt_ft": 40000.0,
+      "recommendation": "Reroute around W-387B, adjust altitude outside FL240 \u2013 UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.",
+      "details": {
+        "airspace_name": "W-387B",
+        "airspace_type": "W",
+        "airspace_altitude": "FL240 \u2013 UNLTD",
+        "status": "PUBLISHED",
+        "source": "FAACIFP18",
+        "controlling_agency": "FAA NEW YORK ARTCC"
+      }
+    },
+    {
+      "check_id": "airspace",
+      "severity": "ERROR",
+      "code": "AIRSPACE_W_INTERSECT",
+      "message": "Leg 12 (DOVEY \u2192 ZIBUT, 40000\u201340000 ft) intersects Warning airspace 'W-105A' (GND \u2013 FL500) [source: FAACIFP18].",
+      "leg_index": 11,
+      "wp_index": null,
+      "lat": 39.99095758510842,
+      "lon": -68.52808548070585,
+      "alt_ft": 40000.0,
+      "recommendation": "Reroute around W-105A, adjust altitude outside GND \u2013 FL500, or obtain prior ATC/using-agency clearance. Controlling agency: FAA BOSTON ARTCC.",
+      "details": {
+        "airspace_name": "W-105A",
+        "airspace_type": "W",
+        "airspace_altitude": "GND \u2013 FL500",
+        "status": "PUBLISHED",
+        "source": "FAACIFP18",
+        "controlling_agency": "FAA BOSTON ARTCC"
+      }
+    },
+    {
+      "check_id": "airspace",
+      "severity": "ERROR",
+      "code": "AIRSPACE_W_INTERSECT",
+      "message": "Leg 12 (DOVEY \u2192 ZIBUT, 40000\u201340000 ft) intersects Warning airspace 'W-506' (GND \u2013 FL500) [source: FAACIFP18].",
+      "leg_index": 11,
+      "wp_index": null,
+      "lat": 40.23417908424918,
+      "lon": -68.19792634851746,
+      "alt_ft": 40000.0,
+      "recommendation": "Reroute around W-506, adjust altitude outside GND \u2013 FL500, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.",
+      "details": {
+        "airspace_name": "W-506",
+        "airspace_type": "W",
+        "airspace_altitude": "GND \u2013 FL500",
+        "status": "PUBLISHED",
+        "source": "FAACIFP18",
+        "controlling_agency": "FAA NEW YORK ARTCC"
+      }
+    },
+    {
+      "check_id": "airspace",
+      "severity": "ERROR",
+      "code": "AIRSPACE_W_INTERSECT",
+      "message": "Leg 13 (ZIBUT \u2192 KLFIX, 13\u201340000 ft) intersects Warning airspace 'W-387B' (FL240 \u2013 UNLTD) [source: FAACIFP18].",
+      "leg_index": 12,
+      "wp_index": null,
+      "lat": 37.01530284869882,
+      "lon": -74.59972222222221,
+      "alt_ft": 40000.0,
+      "recommendation": "Reroute around W-387B, adjust altitude outside FL240 \u2013 UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.",
+      "details": {
+        "airspace_name": "W-387B",
+        "airspace_type": "W",
+        "airspace_altitude": "FL240 \u2013 UNLTD",
+        "status": "PUBLISHED",
+        "source": "FAACIFP18",
+        "controlling_agency": "FAA NEW YORK ARTCC"
+      }
+    },
+    {
+      "check_id": "airspace",
+      "severity": "ERROR",
+      "code": "AIRSPACE_W_INTERSECT",
+      "message": "Leg 13 (ZIBUT \u2192 KLFIX, 13\u201340000 ft) intersects Warning airspace 'W-387A' (GND \u2013 23999 ft MSL) [source: FAACIFP18].",
+      "leg_index": 12,
+      "wp_index": null,
+      "lat": 37.01530284869882,
+      "lon": -74.59972222222221,
+      "alt_ft": 40000.0,
+      "recommendation": "Reroute around W-387A, adjust altitude outside GND \u2013 23999 ft MSL, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.",
+      "details": {
+        "airspace_name": "W-387A",
+        "airspace_type": "W",
+        "airspace_altitude": "GND \u2013 23999 ft MSL",
+        "status": "PUBLISHED",
+        "source": "FAACIFP18",
+        "controlling_agency": "FAA NEW YORK ARTCC"
+      }
+    },
+    {
+      "check_id": "airspace",
+      "severity": "ERROR",
+      "code": "AIRSPACE_W_INTERSECT",
+      "message": "Leg 13 (ZIBUT \u2192 KLFIX, 13\u201340000 ft) intersects Warning airspace 'W-386' (GND \u2013 UNLTD) [source: FAACIFP18].",
+      "leg_index": 12,
+      "wp_index": null,
+      "lat": 37.03373129340508,
+      "lon": -75.07990330557772,
+      "alt_ft": 40000.0,
+      "recommendation": "Reroute around W-386, adjust altitude outside GND \u2013 UNLTD, or obtain prior ATC/using-agency clearance. Controlling agency: FAA NEW YORK ARTCC.",
+      "details": {
+        "airspace_name": "W-386",
+        "airspace_type": "W",
+        "airspace_altitude": "GND \u2013 UNLTD",
+        "status": "PUBLISHED",
+        "source": "FAACIFP18",
+        "controlling_agency": "FAA NEW YORK ARTCC"
+      }
+    },
+    {
+      "check_id": "altitude",
+      "severity": "WARNING",
+      "code": "NAT_ALT_BELOW_FL430",
+      "message": "Leg 7 (N2307 \u2192 N2308) cruises at 40000 ft in NAT operations (CZQX), below the recommended FL430 (43000 ft) to stay well above the tracks.",
+      "leg_index": 6,
+      "wp_index": null,
+      "lat": 45.83390630918015,
+      "lon": -46.86923083806953,
+      "alt_ft": 40000.0,
+      "recommendation": "Request FL430 (43000 ft) or higher for NAT operations.",
+      "details": {
+        "firs": [
+          "CZQX"
+        ],
+        "cruise_ft": 40000.0
+      }
+    },
+    {
+      "check_id": "altitude",
+      "severity": "WARNING",
+      "code": "NAT_ALT_BELOW_FL430",
+      "message": "Leg 8 (N2308 \u2192 N2309) cruises at 40000 ft in NAT operations (CZQX), below the recommended FL430 (43000 ft) to stay well above the tracks.",
+      "leg_index": 7,
+      "wp_index": null,
+      "lat": 54.707740477886325,
+      "lon": -40.90307984215447,
+      "alt_ft": 40000.0,
+      "recommendation": "Request FL430 (43000 ft) or higher for NAT operations.",
+      "details": {
+        "firs": [
+          "CZQX"
+        ],
+        "cruise_ft": 40000.0
+      }
+    },
+    {
+      "check_id": "altitude",
+      "severity": "WARNING",
+      "code": "NAT_ALT_BELOW_FL430",
+      "message": "Leg 9 (N2309 \u2192 N2310) cruises at 40000 ft in NAT operations (CZQX), below the recommended FL430 (43000 ft) to stay well above the tracks.",
+      "leg_index": 8,
+      "wp_index": null,
+      "lat": 54.24773159378864,
+      "lon": -44.886740731435616,
+      "alt_ft": 40000.0,
+      "recommendation": "Request FL430 (43000 ft) or higher for NAT operations.",
+      "details": {
+        "firs": [
+          "CZQX"
+        ],
+        "cruise_ft": 40000.0
+      }
+    },
+    {
+      "check_id": "altitude",
+      "severity": "WARNING",
+      "code": "NAT_ALT_BELOW_FL430",
+      "message": "Leg 10 (N2310 \u2192 OMSAT) cruises at 40000 ft in NAT operations (CZQX), below the recommended FL430 (43000 ft) to stay well above the tracks.",
+      "leg_index": 9,
+      "wp_index": null,
+      "lat": 48.2920030171197,
+      "lon": -48.63455471625139,
+      "alt_ft": 40000.0,
+      "recommendation": "Request FL430 (43000 ft) or higher for NAT operations.",
+      "details": {
+        "firs": [
+          "CZQX"
+        ],
+        "cruise_ft": 40000.0
+      }
+    },
+    {
+      "check_id": "altitude",
+      "severity": "WARNING",
+      "code": "ALT_HEMISPHERIC_RULE",
+      "message": "Leg 2 (ZIBUT \u2192 N2303) flies eastbound (72\u00b0T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).",
+      "leg_index": 1,
+      "wp_index": null,
+      "lat": 37.47198209482177,
+      "lon": -70.47255223445026,
+      "alt_ft": 40000.0,
+      "recommendation": "Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.",
+      "details": {
+        "bearing_deg": 71.7,
+        "direction": "eastbound",
+        "cruise_ft": 40000.0,
+        "expected_ft": 39000
+      }
+    },
+    {
+      "check_id": "altitude",
+      "severity": "WARNING",
+      "code": "ALT_HEMISPHERIC_RULE",
+      "message": "Leg 3 (N2303 \u2192 DOVEY) flies eastbound (17\u00b0T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).",
+      "leg_index": 2,
+      "wp_index": null,
+      "lat": 39.55973209584726,
+      "lon": -67.63855223445026,
+      "alt_ft": 40000.0,
+      "recommendation": "Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.",
+      "details": {
+        "bearing_deg": 17.1,
+        "direction": "eastbound",
+        "cruise_ft": 40000.0,
+        "expected_ft": 39000
+      }
+    },
+    {
+      "check_id": "altitude",
+      "severity": "WARNING",
+      "code": "ALT_HEMISPHERIC_RULE",
+      "message": "Leg 4 (DOVEY \u2192 N2305) flies eastbound (16\u00b0T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).",
+      "leg_index": 3,
+      "wp_index": null,
+      "lat": 45.13359901794293,
+      "lon": -65.20547787110664,
+      "alt_ft": 40000.0,
+      "recommendation": "Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.",
+      "details": {
+        "bearing_deg": 16.2,
+        "direction": "eastbound",
+        "cruise_ft": 40000.0,
+        "expected_ft": 39000
+      }
+    },
+    {
+      "check_id": "altitude",
+      "severity": "WARNING",
+      "code": "ALT_HEMISPHERIC_RULE",
+      "message": "Leg 5 (N2305 \u2192 GRUPI) flies eastbound (148\u00b0T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).",
+      "leg_index": 4,
+      "wp_index": null,
+      "lat": 46.508599018538085,
+      "lon": -61.12464437110664,
+      "alt_ft": 40000.0,
+      "recommendation": "Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.",
+      "details": {
+        "bearing_deg": 147.5,
+        "direction": "eastbound",
+        "cruise_ft": 40000.0,
+        "expected_ft": 39000
+      }
+    },
+    {
+      "check_id": "altitude",
+      "severity": "WARNING",
+      "code": "ALT_HEMISPHERIC_RULE",
+      "message": "Leg 6 (GRUPI \u2192 N2307) flies eastbound (146\u00b0T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).",
+      "leg_index": 5,
+      "wp_index": null,
+      "lat": 42.51522790341342,
+      "lon": -57.637503511099275,
+      "alt_ft": 40000.0,
+      "recommendation": "Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.",
+      "details": {
+        "bearing_deg": 146.0,
+        "direction": "eastbound",
+        "cruise_ft": 40000.0,
+        "expected_ft": 39000
+      }
+    },
+    {
+      "check_id": "altitude",
+      "severity": "WARNING",
+      "code": "ALT_HEMISPHERIC_RULE",
+      "message": "Leg 7 (N2307 \u2192 N2308) flies eastbound (48\u00b0T) at 40000 ft, which does not match the odd-thousand-ft IFR rule (nearest compliant: 39000 ft).",
+      "leg_index": 6,
+      "wp_index": null,
+      "lat": 45.83390630918015,
+      "lon": -46.86923083806953,
+      "alt_ft": 40000.0,
+      "recommendation": "Adjust cruise altitude to 39000 ft (FL390) or confirm ATC block/exemption.",
+      "details": {
+        "bearing_deg": 48.3,
+        "direction": "eastbound",
+        "cruise_ft": 40000.0,
+        "expected_ft": 39000
+      }
+    },
+    {
+      "check_id": "physics",
+      "severity": "WARNING",
+      "code": "SPEED_EXCEEDS_ENVELOPE",
+      "message": "Leg 1 (KLFIX \u2192 ZIBUT) implies 706 kts, exceeding platform limit (~552 kts).",
+      "leg_index": 0,
+      "wp_index": null,
+      "lat": 37.01223349581784,
+      "lon": -74.51400000000001,
+      "alt_ft": null,
+      "recommendation": "Check leg timing, distance, or aircraft platform selection.",
+      "details": {}
+    },
+    {
+      "check_id": "physics",
+      "severity": "WARNING",
+      "code": "LEG_TOO_LONG",
+      "message": "Leg 4 (DOVEY \u2192 N2305) is 506.2 NM, 70 min \u2014 exceeds ~1 hr / ~450 NM waypoint spacing guidance.",
+      "leg_index": 3,
+      "wp_index": null,
+      "lat": 45.13359901794293,
+      "lon": -65.20547787110664,
+      "alt_ft": null,
+      "recommendation": "Add intermediate waypoints roughly every ~450 NM / 1 hr (aircraft flies great-circle routing between points; add closer points if a specific track is required).",
+      "details": {
+        "dist_nm": 506.2,
+        "dt_min": 69.8
+      }
+    },
+    {
+      "check_id": "physics",
+      "severity": "WARNING",
+      "code": "LEG_TOO_LONG",
+      "message": "Leg 7 (N2307 \u2192 N2308) is 973.8 NM, 128 min \u2014 exceeds ~1 hr / ~450 NM waypoint spacing guidance.",
+      "leg_index": 6,
+      "wp_index": null,
+      "lat": 45.83390630918015,
+      "lon": -46.86923083806953,
+      "alt_ft": null,
+      "recommendation": "Add intermediate waypoints roughly every ~450 NM / 1 hr (aircraft flies great-circle routing between points; add closer points if a specific track is required).",
+      "details": {
+        "dist_nm": 973.8,
+        "dt_min": 127.7
+      }
+    },
+    {
+      "check_id": "physics",
+      "severity": "WARNING",
+      "code": "LEG_TOO_LONG",
+      "message": "Leg 8 (N2308 \u2192 N2309) is 563.1 NM, 77 min \u2014 exceeds ~1 hr / ~450 NM waypoint spacing guidance.",
+      "leg_index": 7,
+      "wp_index": null,
+      "lat": 54.707740477886325,
+      "lon": -40.90307984215447,
+      "alt_ft": null,
+      "recommendation": "Add intermediate waypoints roughly every ~450 NM / 1 hr (aircraft flies great-circle routing between points; add closer points if a specific track is required).",
+      "details": {
+        "dist_nm": 563.1,
+        "dt_min": 77.2
+      }
+    },
+    {
+      "check_id": "physics",
+      "severity": "WARNING",
+      "code": "LEG_TOO_LONG",
+      "message": "Leg 9 (N2309 \u2192 N2310) is 561.3 NM, 67 min \u2014 exceeds ~1 hr / ~450 NM waypoint spacing guidance.",
+      "leg_index": 8,
+      "wp_index": null,
+      "lat": 54.24773159378864,
+      "lon": -44.886740731435616,
+      "alt_ft": null,
+      "recommendation": "Add intermediate waypoints roughly every ~450 NM / 1 hr (aircraft flies great-circle routing between points; add closer points if a specific track is required).",
+      "details": {
+        "dist_nm": 561.3,
+        "dt_min": 66.8
+      }
+    },
+    {
+      "check_id": "physics",
+      "severity": "WARNING",
+      "code": "LEG_TOO_LONG",
+      "message": "Leg 11 (OMSAT \u2192 DOVEY) is 736.4 NM, 92 min \u2014 exceeds ~1 hr / ~450 NM waypoint spacing guidance.",
+      "leg_index": 10,
+      "wp_index": null,
+      "lat": 44.05833349485549,
+      "lon": -59.5,
+      "alt_ft": null,
+      "recommendation": "Add intermediate waypoints roughly every ~450 NM / 1 hr (aircraft flies great-circle routing between points; add closer points if a specific track is required).",
+      "details": {
+        "dist_nm": 736.4,
+        "dt_min": 92.1
+      }
+    },
+    {
+      "check_id": "airport",
+      "severity": "WARNING",
+      "code": "CLIMB_BUFFER_MARGINAL",
+      "message": "Departure climb reaches 40000 ft at ZIBUT 15.1 min (UTC) after departure \u2014 slightly below the recommended 20\u201330 min buffer.",
+      "leg_index": null,
+      "wp_index": 1,
+      "lat": 36.94116699163567,
+      "lon": -72.668,
+      "alt_ft": 40000.0,
+      "recommendation": "Confirm aircraft climb performance or allow 20\u201330 min to reach cruise.",
+      "details": {
+        "elapsed_min": 15.1,
+        "time_source": "UTC"
+      }
+    },
+    {
+      "check_id": "airport",
+      "severity": "WARNING",
+      "code": "FLIGHT_DURATION_NEAR_MAX",
+      "message": "Total flight duration (11.60 hr, UTC) exceeds the 11.4 hr warning threshold (12.0 hr NURTURE max).",
+      "leg_index": null,
+      "wp_index": null,
+      "lat": null,
+      "lon": null,
+      "alt_ft": null,
+      "recommendation": "Verify crew duty day, winds, and reserve margins.",
+      "details": {
+        "total_hours": 11.6,
+        "warn_hours": 11.4
+      }
+    },
+    {
+      "check_id": "dropsonde",
+      "severity": "INFO",
+      "code": "DROPSONDE_NONE_FOUND",
+      "message": "No dropsonde points found in Special_points/Annotations (pass --dropsonde-file if external).",
+      "leg_index": null,
+      "wp_index": null,
+      "lat": null,
+      "lon": null,
+      "alt_ft": null,
+      "recommendation": "",
+      "details": {}
+    }
+  ]
+}

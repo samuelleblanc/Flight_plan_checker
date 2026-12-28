@@ -69,7 +69,11 @@ def _write_audit_tabs(wb: openpyxl.Workbook, report: CheckReport) -> None:
 
     # FIR Crossings tab
     wf = wb.create_sheet("FIR_Crossings")
-    f_hdrs = ["Leg", "From FIR", "To FIR", "Lat", "Lon", "Nearest WP", "Dist [NM]", "Named WP?", "FAACIFP18?", "Suggested Fix"]
+    f_hdrs = [
+        "Leg", "From FIR", "To FIR", "Boundary Lat", "Boundary Lon",
+        "Nearest WP", "Dist [NM]", "Named WP?", "FAACIFP18?",
+        "Suggested WP", "Suggested Lat", "Suggested Lon", "Suggested Dist [NM]",
+    ]
     wf.append(f_hdrs)
     for c_idx in range(1, len(f_hdrs) + 1):
         cell = wf.cell(1, c_idx)
@@ -78,7 +82,10 @@ def _write_audit_tabs(wb: openpyxl.Workbook, report: CheckReport) -> None:
 
     for c in report.fir_crossings:
         pub = "Yes" if c.is_published_fix is True else ("No" if c.is_published_fix is False else "N/A")
-        sug = f"{c.suggested_fix[0]} ({c.suggested_fix[3]:.1f} NM)" if c.suggested_fix else ""
+        sug_wp = c.suggested_fix[0] if c.suggested_fix else ""
+        sug_lat = round(c.suggested_fix[1], 5) if c.suggested_fix else round(c.lat, 5)
+        sug_lon = round(c.suggested_fix[2], 5) if c.suggested_fix else round(c.lon, 5)
+        sug_dist = round(c.suggested_fix[3], 2) if c.suggested_fix else ""
         wf.append([
             c.leg_index + 1,
             c.from_fir or "OUTSIDE",
@@ -89,9 +96,12 @@ def _write_audit_tabs(wb: openpyxl.Workbook, report: CheckReport) -> None:
             c.nearest_wp_dist_nm,
             "YES" if c.has_named_waypoint else "NO",
             pub,
-            sug,
+            sug_wp,
+            sug_lat,
+            sug_lon,
+            sug_dist,
         ])
-        wf.cell(wf.max_row, 8).fill = _FILL_OK if c.has_named_waypoint else _FILL_ERROR
+        wf.cell(wf.max_row, 8).fill = _FILL_OK if c.has_named_waypoint else _FILL_WARN
     wf.freeze_panes = "A2"
 
 

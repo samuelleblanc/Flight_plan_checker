@@ -42,7 +42,7 @@ def test_fir_crossing_missing_and_unnamed_and_named():
     findings, crossings, _ = run_fir_check(p1, cfg, firs, br)
     assert len(crossings) == 1
     assert not crossings[0].has_named_waypoint
-    assert any(f.code == "FIR_MISSING_WAYPOINT" and f.severity == Severity.ERROR for f in findings)
+    assert any(f.code == "FIR_MISSING_WAYPOINT" and f.severity == Severity.WARNING for f in findings)
 
     # Case 2: generic auto-name at boundary
     p2 = _make_plan([
