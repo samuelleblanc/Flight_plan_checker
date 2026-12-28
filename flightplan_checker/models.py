@@ -42,6 +42,8 @@ class Waypoint:
     turn_time_min: Optional[float] = None  # [min]
     headwind_kts: Optional[float] = None  # [kts]
     comments: str = ""
+    raw_lat_str: str = ""
+    raw_lon_str: str = ""
     raw_extra: Dict[str, Any] = field(default_factory=dict)
 
     @property
@@ -143,6 +145,23 @@ class PlatformProfile:
 
 
 @dataclass
+class SpecialPoint:
+    """Annotation/special point from moving_lines Special_points tab or KML Annotations."""
+
+    label: str
+    sp_type: str  # "drop_sonde", "free_form", "polygon"
+    lat: float
+    lon: float
+    aircraft_tab: str = ""
+    cum_time_min: Optional[float] = None
+    leg_time_min: Optional[float] = None
+    leg_dist_km: Optional[float] = None
+    comment: str = ""
+    nearest_wp: str = ""
+    nearest_wp_dist_km: Optional[float] = None
+
+
+@dataclass
 class FlightPlan:
     """Normalized flight plan loaded from Excel or KML/KMZ."""
 
@@ -151,6 +170,7 @@ class FlightPlan:
     source_format: str  # "excel", "kml", "kmz"
     waypoints: List[Waypoint]
     legs: List[FlightLeg] = field(default_factory=list)
+    special_points: List[SpecialPoint] = field(default_factory=list)
     date_str: Optional[str] = None
     campaign: Optional[str] = None
     utc_offset_hours: Optional[float] = None
@@ -310,6 +330,18 @@ class CheckConfig:
     max_speed_factor: float = 1.15  # margin above platform max speed
     min_speed_kts: float = 60.0
     min_leg_turn_factor: float = 1.0
+    max_leg_dist_nm: float = 450.0  # ~1 hr cruise leg guidance
+    max_leg_time_min: float = 65.0
+    canadian_min_alt_ft: float = 29000.0  # Transport Canada ADS-B lower limit (FL290)
+    nat_ops: bool = False
+    nat_min_alt_ft: float = 43000.0  # NAT operations FL430
+    check_coord_rounding: bool = True
+    coord_minute_tol_arcmin: float = 0.02
+    forbid_cardinal_h_prefix: bool = True
+    prior_waypoint_names: List[str] = field(default_factory=list)
+    dropsonde_kmz_path: Optional[str] = None
+    dropsonde_file: Optional[str] = None
+    greenland_coast_buffer_nm: float = 15.0
     movinglines_dir: Optional[str] = None
 
 

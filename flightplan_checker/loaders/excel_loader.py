@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import openpyxl
 
-from ..models import FlightPlan, Waypoint
+from ..models import FlightPlan, SpecialPoint, Waypoint
 from ..movinglines_bridge import MovingLinesBridge
 
 
@@ -258,10 +258,14 @@ def load_excel_flight_plans(
                         return None
                     return ws.cell(r, ci + 1).value
 
-                lat = _parse_lat_lon_cell(_cell("lat"), is_lat=True)
-                lon = _parse_lat_lon_cell(_cell("lon"), is_lat=False)
+                raw_lat_cell = _cell("lat")
+                raw_lon_cell = _cell("lon")
+                lat = _parse_lat_lon_cell(raw_lat_cell, is_lat=True)
+                lon = _parse_lat_lon_cell(raw_lon_cell, is_lat=False)
                 if lat is None or lon is None:
                     continue
+                raw_lat_str = raw_lat_cell.strip() if isinstance(raw_lat_cell, str) else ""
+                raw_lon_str = raw_lon_cell.strip() if isinstance(raw_lon_cell, str) else ""
 
                 wp_num_f = _to_float(_cell("wp_number"))
                 wp_num = int(round(wp_num_f)) if wp_num_f is not None else len(waypoints) + 1
@@ -327,6 +331,8 @@ def load_excel_flight_plans(
                         turn_time_min=turn_min,
                         headwind_kts=_to_float(_cell("headwind_kts")),
                         comments=comments,
+                        raw_lat_str=raw_lat_str,
+                        raw_lon_str=raw_lon_str,
                     )
                 )
 
@@ -349,9 +355,88 @@ def load_excel_flight_plans(
                     metadata=meta,
                 )
             )
+
+        # Parse Special_points tab if present (drop_sonde, free_form, polygon)
+        sp_sheet_name = next((s for s in wb.sheetnames if s.strip().lower() == "special_points"), None)
+        if sp_sheet_name and plans:
+            ws_sp = wb[sp_sheet_name]
+            sp_list = _parse_special_points_sheet(ws_sp)
+            for sp in sp_list:
+                matched = [
+                    pl for pl in plans
+                    if not sp.aircraft_tab or pl.name.strip().lower() == sp.aircraft_tab.strip().lower()
+                ]
+                for pl in (matched or plans):
+                    pl.special_points.append(sp)
     finally:
         wb.close()
 
     if not plans:
         raise ValueError(f"No valid flight plan sheets (with >=2 lat/lon waypoints) found in {p}")
     return plans
+
+
+def _parse_special_points_sheet(ws: openpyxl.worksheet.worksheet.Worksheet) -> List[SpecialPoint]:
+    """Parse moving_lines Special_points tab into SpecialPoint objects."""
+    if (ws.max_row or 0) < 2:
+        return []
+    hdrs = [_norm_header(ws.cell(1, c).value) for c in range(1, min(ws.max_column or 1, 20) + 1)]
+    idx_map: Dict[str, int] = {}
+    for i, h in enumerate(hdrs):
+        if h.startswith("label"):
+            idx_map["label"] = i
+        elif h.startswith("type"):
+            idx_map["type"] = i
+        elif "lat" in h:
+            idx_map["lat"] = i
+        elif "lon" in h:
+            idx_map["lon"] = i
+        elif "aircraft" in h:
+            idx_map["aircraft"] = i
+        elif "cumlegt" in h:
+            idx_map["cum_time"] = i
+        elif "legt" in h:
+            idx_map["leg_time"] = i
+        elif "legdist" in h:
+            idx_map["leg_dist"] = i
+        elif "comment" in h:
+            idx_map["comment"] = i
+        elif "nearestwp" in h:
+            idx_map["nearest_wp"] = i
+        elif "wpdist" in h:
+            idx_map["wp_dist"] = i
+
+    if "lat" not in idx_map or "lon" not in idx_map:
+        return []
+
+    out: List[SpecialPoint] = []
+    for r in range(2, (ws.max_row or 0) + 1):
+        def _sp_cell(k: str) -> Any:
+            ci = idx_map.get(k)
+            return ws.cell(r, ci + 1).value if ci is not None else None
+
+        lat = _parse_lat_lon_cell(_sp_cell("lat"), is_lat=True)
+        lon = _parse_lat_lon_cell(_sp_cell("lon"), is_lat=False)
+        if lat is None or lon is None:
+            continue
+        label = str(_sp_cell("label") or f"SP{r - 1:02d}").strip()
+        sp_type = str(_sp_cell("type") or "drop_sonde").strip().lower()
+        aircraft = str(_sp_cell("aircraft") or "").strip()
+        cum_h = _parse_time_hours(_sp_cell("cum_time"))
+        leg_h = _parse_time_hours(_sp_cell("leg_time"))
+        out.append(
+            SpecialPoint(
+                label=label,
+                sp_type=sp_type,
+                lat=lat,
+                lon=lon,
+                aircraft_tab=aircraft,
+                cum_time_min=cum_h * 60.0 if cum_h is not None else None,
+                leg_time_min=leg_h * 60.0 if leg_h is not None else None,
+                leg_dist_km=_to_float(_sp_cell("leg_dist")),
+                comment=str(_sp_cell("comment") or "").strip(),
+                nearest_wp=str(_sp_cell("nearest_wp") or "").strip(),
+                nearest_wp_dist_km=_to_float(_sp_cell("wp_dist")),
+            )
+        )
+    return out

@@ -25,6 +25,14 @@ def _build_config(args: argparse.Namespace) -> CheckConfig:
     enabled = [c.strip() for c in args.checks.split(",") if c.strip()] if args.checks else None
     disabled = [c.strip() for c in args.skip.split(",") if c.strip()] if args.skip else []
     force_alt = True if args.enforce_alt_rule else (False if args.no_alt_rule else None)
+    prior_wps: List[str] = []
+    if args.prior_waypoints:
+        pw_path = Path(args.prior_waypoints)
+        if pw_path.is_file():
+            prior_wps = [tok.strip() for tok in pw_path.read_text(encoding="utf-8", errors="ignore").split() if tok.strip()]
+        else:
+            prior_wps = [w.strip() for w in args.prior_waypoints.split(",") if w.strip()]
+
     return CheckConfig(
         fir_wp_tolerance_nm=args.fir_tolerance_nm,
         use_faacifp=not args.no_faacifp,
@@ -46,6 +54,15 @@ def _build_config(args: argparse.Namespace) -> CheckConfig:
         enabled_checks=enabled,
         disabled_checks=disabled,
         force_atc_alt_rule=force_alt,
+        canadian_min_alt_ft=args.canadian_min_alt_ft,
+        nat_ops=args.nat_ops,
+        max_leg_dist_nm=args.max_leg_dist_nm,
+        check_coord_rounding=not args.no_coord_rounding,
+        forbid_cardinal_h_prefix=not args.allow_cardinal_h_prefix,
+        prior_waypoint_names=prior_wps,
+        dropsonde_kmz_path=args.dropsonde_kmz,
+        dropsonde_file=args.dropsonde_file,
+        greenland_coast_buffer_nm=args.greenland_buffer_nm,
         movinglines_dir=args.movinglines_dir,
     )
 
@@ -71,6 +88,15 @@ def _add_check_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--arr-alt-ft", type=float, help="Explicit arrival airport elevation [ft MSL].")
     p.add_argument("--enforce-alt-rule", action="store_true", help="Force ATC odd/even thousand-ft check regardless of platform.")
     p.add_argument("--no-alt-rule", action="store_true", help="Disable ATC odd/even thousand-ft check.")
+    p.add_argument("--nat-ops", action="store_true", help="Enforce NAT operations FL430 minimum cruise altitude.")
+    p.add_argument("--canadian-min-alt-ft", type=float, default=29000.0, help="Minimum cruise altitude in Canadian FIRs [ft] (default: 29000).")
+    p.add_argument("--max-leg-dist-nm", type=float, default=450.0, help="Max leg distance before flagging ~1 hr spacing warning (default: 450).")
+    p.add_argument("--no-coord-rounding", action="store_true", help="Skip whole-minute / 0.1-min coordinate rounding checks.")
+    p.add_argument("--allow-cardinal-h-prefix", action="store_true", help="Allow custom waypoint names starting with N, S, E, W, or H.")
+    p.add_argument("--prior-waypoints", help="Comma-separated names or file of waypoint names used on prior flights.")
+    p.add_argument("--dropsonde-kmz", help="Path to KMZ/KML with Canada no-drop line and village circles.")
+    p.add_argument("--dropsonde-file", help="External dropsonde CSV/KML/KMZ file to check.")
+    p.add_argument("--greenland-buffer-nm", type=float, default=15.0, help="Greenland coastal no-drop buffer [NM] (default: 15.0).")
     p.add_argument("--checks", help="Comma-separated list of check IDs to run.")
     p.add_argument("--skip", help="Comma-separated list of check IDs to skip.")
     p.add_argument("--md", dest="md_out", help="Write Markdown report to this path.")
@@ -90,6 +116,7 @@ def _run_on_file(file_path: Path, args: argparse.Namespace) -> int:
     exit_code = 0
     for idx, plan in enumerate(plans):
         report = run_checks(plan, config=cfg, bridge=bridge)
+        cfg.prior_waypoint_names.extend(w.name.strip() for w in plan.waypoints if w.name and w.name.strip())
         print(format_terminal_summary(report, verbose=not args.quiet))
         if report.error_count > 0:
             exit_code = 1

@@ -8,8 +8,14 @@ from __future__ import annotations
 
 from typing import List, Optional
 
-from ..models import CheckConfig, Finding, FlightPlan, PlatformProfile, Severity
+from shapely.geometry import Point
+from shapely.strtree import STRtree
+
+from ..models import CheckConfig, FIRZone, Finding, FlightPlan, PlatformProfile, Severity
 from ..movinglines_bridge import MovingLinesBridge
+
+
+_NAT_OCEANIC_FIRS = {"CZQX", "EGGX", "BIRD", "LPPO", "KZWY"}
 
 
 def run_altitude_check(
@@ -17,13 +23,81 @@ def run_altitude_check(
     config: CheckConfig,
     platform: Optional[PlatformProfile],
     bridge: MovingLinesBridge,
+    firs: Optional[List[FIRZone]] = None,
 ) -> List[Finding]:
-    """Verify cruise leg altitudes comply with hemispheric odd/even-thousand-ft rules."""
+    """Verify cruise leg altitudes comply with hemispheric odd/even, Canadian FL290, and NAT FL430 rules."""
     findings: List[Finding] = []
     if not plan.legs:
         return findings
 
-    # Determine whether the rule should be enforced.
+    # Build FIR index for Canadian (CZ*) & NAT oceanic checks
+    fir_tree = STRtree([f.geometry for f in firs]) if firs else None
+
+    def _firs_for_leg(leg) -> List[str]:
+        if not firs or fir_tree is None:
+            return []
+        mid_pt = Point(0.5 * (leg.start.lon + leg.end.lon), 0.5 * (leg.start.lat + leg.end.lat))
+        codes: List[str] = []
+        for idx in fir_tree.query(mid_pt):
+            fz = firs[int(idx)]
+            if fz.geometry.contains(mid_pt):
+                codes.append(fz.code.upper())
+        return codes
+
+    # 1. Canadian airspace FL290 minimum (Transport Canada ADS-B limit) & NAT FL430
+    for leg in plan.legs:
+        if leg.alt_start_ft is None or leg.alt_end_ft is None:
+            continue
+        is_level = abs(leg.alt_end_ft - leg.alt_start_ft) <= 500.0
+        if not is_level or leg.dist_nm < 10.0:
+            continue
+        cruise_ft = 0.5 * (leg.alt_start_ft + leg.alt_end_ft)
+        leg_firs = _firs_for_leg(leg)
+
+        if any(c.startswith("CZ") for c in leg_firs) and cruise_ft < config.canadian_min_alt_ft - 250.0:
+            can_codes = ", ".join(c for c in leg_firs if c.startswith("CZ"))
+            findings.append(
+                Finding(
+                    check_id="altitude",
+                    severity=Severity.ERROR,
+                    code="CANADIAN_ADSB_MIN_ALT",
+                    message=(
+                        f"Leg {leg.index + 1} ({leg.start.display_name} → {leg.end.display_name}) cruises at "
+                        f"{cruise_ft:.0f} ft inside Canadian airspace ({can_codes}), below the "
+                        f"FL{int(config.canadian_min_alt_ft // 100)} ({config.canadian_min_alt_ft:.0f} ft) "
+                        f"Transport Canada ADS-B minimum for laser/research ops."
+                    ),
+                    leg_index=leg.index,
+                    lat=0.5 * (leg.start.lat + leg.end.lat),
+                    lon=0.5 * (leg.start.lon + leg.end.lon),
+                    alt_ft=cruise_ft,
+                    recommendation=f"Plan cruise at or above FL{int(config.canadian_min_alt_ft // 100)} ({config.canadian_min_alt_ft:.0f} ft) while in Canadian airspace.",
+                    details={"firs": leg_firs, "cruise_ft": round(cruise_ft, 1)},
+                )
+            )
+
+        in_nat = config.nat_ops or any(c in _NAT_OCEANIC_FIRS for c in leg_firs)
+        if in_nat and cruise_ft < config.nat_min_alt_ft - 250.0:
+            findings.append(
+                Finding(
+                    check_id="altitude",
+                    severity=Severity.WARNING,
+                    code="NAT_ALT_BELOW_FL430",
+                    message=(
+                        f"Leg {leg.index + 1} ({leg.start.display_name} → {leg.end.display_name}) cruises at "
+                        f"{cruise_ft:.0f} ft in NAT operations ({', '.join(leg_firs) or 'NAT'}), below the "
+                        f"recommended FL{int(config.nat_min_alt_ft // 100)} ({config.nat_min_alt_ft:.0f} ft) to stay well above the tracks."
+                    ),
+                    leg_index=leg.index,
+                    lat=0.5 * (leg.start.lat + leg.end.lat),
+                    lon=0.5 * (leg.start.lon + leg.end.lon),
+                    alt_ft=cruise_ft,
+                    recommendation=f"Request FL{int(config.nat_min_alt_ft // 100)} ({config.nat_min_alt_ft:.0f} ft) or higher for NAT operations.",
+                    details={"firs": leg_firs, "cruise_ft": round(cruise_ft, 1)},
+                )
+            )
+
+    # 2. ATC hemispheric odd/even thousand-ft rule
     if config.force_atc_alt_rule is not None:
         enforce = config.force_atc_alt_rule
     elif platform is not None:
@@ -62,11 +136,10 @@ def run_altitude_check(
         # Standard FAA/ICAO IFR hemispheric rule:
         # 000–179° -> odd thousands (e.g. 23,000, FL250, FL270, FL290)
         # 180–359° -> even thousands (e.g. 24,000, FL260, FL280, FL300)
-        # Above FL410 (non-RVSM): 2,000 ft separation (410, 450, 490 east; 430, 470, 510 west)
+        # Above FL410 (non-RVSM): 4,000 ft separation (410, 450, 490 east; 430, 470, 510 west)
         brng = leg.bearing_deg % 360.0
         direction = "eastbound" if brng < 180.0 else "westbound"
         if cruise_ft > 41000.0:
-            # Non-RVSM odd-4000 rule
             if direction == "eastbound":
                 base_k = round((cruise_ft / 1000.0 - 41.0) / 4.0)
                 expected_ft = 41000.0 + base_k * 4000.0
@@ -78,15 +151,13 @@ def run_altitude_check(
 
         diff = abs(cruise_ft - expected_ft)
         if diff > config.alt_rule_tolerance_ft:
-            # Warn rather than error if bearing is within 10° of N/S where mag variation can flip parity
             near_ns = brng < 10.0 or brng > 350.0 or (170.0 < brng < 190.0)
-            sev = Severity.WARNING if near_ns else Severity.WARNING
             parity_str = "odd" if direction == "eastbound" else "even"
             ns_note = " (Note: bearing is close to N/S; verify magnetic course vs true bearing!)" if near_ns else ""
             findings.append(
                 Finding(
                     check_id="altitude",
-                    severity=sev,
+                    severity=Severity.WARNING,
                     code="ALT_HEMISPHERIC_RULE",
                     message=(
                         f"Leg {leg.index + 1} ({leg.start.display_name} → {leg.end.display_name}) flies "

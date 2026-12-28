@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from ..models import FlightPlan, Waypoint
+from ..models import FlightPlan, SpecialPoint, Waypoint
 from ..movinglines_bridge import MovingLinesBridge
 
 
@@ -292,6 +292,30 @@ def load_kml_flight_plans(
                     metadata={"moving_lines_kml": is_ml},
                 )
             )
+
+    # Extract dropsondes from Annotations / Drop Sondes folders if present
+    drop_sondes: List[SpecialPoint] = []
+    for fld in folders:
+        fname = (_find_child_text(fld, "name") or "").strip().lower()
+        if fname in {"drop sondes", "dropsondes", "annotations"}:
+            for pm in fld.iter():
+                if _local_tag(pm.tag) != "Placemark":
+                    continue
+                coords = _extract_geom_coords(pm, "Point")
+                if not coords:
+                    continue
+                lon, lat, _ = coords[0]
+                lbl = _find_child_text(pm, "name") or f"DS{len(drop_sondes) + 1:02d}"
+                desc = _find_child_text(pm, "description") or ""
+                if fname == "annotations" and "drop" not in lbl.lower() and "drop" not in desc.lower():
+                    continue
+                drop_sondes.append(
+                    SpecialPoint(label=lbl, sp_type="drop_sonde", lat=lat, lon=lon, comment=desc)
+                )
+
+    if drop_sondes and plans:
+        for pl in plans:
+            pl.special_points.extend(drop_sondes)
 
     if not plans:
         raise ValueError(f"No valid flight plan tracks (with >=2 points) found in {p}")

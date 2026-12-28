@@ -210,4 +210,29 @@ def run_physics_check(
                         )
                     )
 
+        # 5. Long leg check (~1 hr / ~450 NM waypoint spacing & great-circle reminder)
+        too_far = leg.dist_nm > config.max_leg_dist_nm
+        too_long = leg.dt_min is not None and leg.dt_min > config.max_leg_time_min
+        if too_far or too_long:
+            time_str = f", {leg.dt_min:.0f} min" if leg.dt_min is not None else ""
+            findings.append(
+                Finding(
+                    check_id="physics",
+                    severity=Severity.WARNING,
+                    code="LEG_TOO_LONG",
+                    message=(
+                        f"Leg {leg.index + 1} ({leg.start.display_name} → {leg.end.display_name}) is "
+                        f"{leg.dist_nm:.1f} NM{time_str} — exceeds ~1 hr / ~{config.max_leg_dist_nm:.0f} NM waypoint spacing guidance."
+                    ),
+                    leg_index=leg.index,
+                    lat=0.5 * (leg.start.lat + leg.end.lat),
+                    lon=0.5 * (leg.start.lon + leg.end.lon),
+                    recommendation=(
+                        "Add intermediate waypoints roughly every ~450 NM / 1 hr (aircraft flies great-circle "
+                        "routing between points; add closer points if a specific track is required)."
+                    ),
+                    details={"dist_nm": round(leg.dist_nm, 1), "dt_min": round(leg.dt_min, 1) if leg.dt_min is not None else None},
+                )
+            )
+
     return findings

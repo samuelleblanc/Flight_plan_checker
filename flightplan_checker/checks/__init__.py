@@ -18,18 +18,20 @@ from ..movinglines_bridge import MovingLinesBridge
 from .airspace_check import run_airspace_check
 from .airport_check import run_airport_check
 from .altitude_check import run_altitude_check
+from .dropsonde_check import run_dropsonde_check
 from .fir_check import run_fir_check
 from .physics_check import run_physics_check
 from .waypoint_check import run_waypoint_check
 
 
 CHECK_DESCRIPTIONS: Dict[str, str] = {
-    "waypoints": "Coordinate bounds, duplicate waypoints/names, and FAA/FMS 5-char naming rules.",
+    "waypoints": "Coordinate bounds, DDD MM.M rounding/leading-zero, N/S/E/W/H naming, published fix aliases, duplicates.",
     "fir": "FIR boundary entry/exit crossings, named waypoint enforcement, and FAACIFP18 fix lookup.",
     "airspace": "Altitude-aware intersection checks against Restricted, Warning, Prohibited, SUA, and local airspaces.",
-    "altitude": "ATC hemispheric odd/even thousand-ft rule (wrapping moving_lines atc_snap_alt).",
-    "physics": "UTC monotonicity, climb/descent rate limits, speed envelope, and short turn/climb legs.",
+    "altitude": "ATC hemispheric odd/even rule, Canadian FL290 ADS-B minimum, and NAT FL430 check.",
+    "physics": "UTC monotonicity, climb/descent rate limits, speed envelope, turn radius, and ~450 NM/1 hr leg spacing.",
     "airport": "Departure/arrival airport elevation check and 20–30 min climb/descent waypoint buffer.",
+    "dropsonde": "Dropsonde release checks against Canada no-drop KMZ line/villages and Greenland 15 NM coast buffer.",
 }
 
 
@@ -52,7 +54,7 @@ def load_airspace_context(
 
     # 1. FIR boundaries (moving_lines firs.kmz)
     firs: List[FIRZone] = []
-    if _should_run("fir", config):
+    if _should_run("fir", config) or _should_run("altitude", config):
         firs = load_firs(bridge=bridge)
         if firs:
             sources["firs"] = f"{bridge.firs_kmz.name} ({len(firs)} FIRs)" if bridge.firs_kmz else f"{len(firs)} FIRs"
@@ -162,7 +164,7 @@ def run_checks(
 
     if _should_run("waypoints", cfg):
         report.checks_run.append("waypoints")
-        report.findings.extend(run_waypoint_check(plan, cfg, br))
+        report.findings.extend(run_waypoint_check(plan, cfg, br, faacifp=faacifp))
 
     if _should_run("fir", cfg):
         report.checks_run.append("fir")
@@ -180,7 +182,7 @@ def run_checks(
 
     if _should_run("altitude", cfg):
         report.checks_run.append("altitude")
-        report.findings.extend(run_altitude_check(plan, cfg, platform, br))
+        report.findings.extend(run_altitude_check(plan, cfg, platform, br, firs=firs or []))
 
     if _should_run("physics", cfg):
         report.checks_run.append("physics")
@@ -189,6 +191,10 @@ def run_checks(
     if _should_run("airport", cfg):
         report.checks_run.append("airport")
         report.findings.extend(run_airport_check(plan, cfg, platform, br, faacifp=faacifp))
+
+    if _should_run("dropsonde", cfg):
+        report.checks_run.append("dropsonde")
+        report.findings.extend(run_dropsonde_check(plan, cfg, br))
 
     return report
 
