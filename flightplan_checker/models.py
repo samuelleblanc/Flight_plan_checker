@@ -342,6 +342,12 @@ class CheckConfig:
     dropsonde_kmz_path: Optional[str] = None
     dropsonde_file: Optional[str] = None
     greenland_coast_buffer_nm: float = 15.0
+    max_flight_hours: Optional[float] = None
+    warn_flight_hours: Optional[float] = None
+    max_flight_dist_nm: Optional[float] = None
+    base_warn_hours: float = 8.0
+    earliest_takeoff_local_hour: float = 6.0
+    latest_landing_local_hour: float = 22.0
     movinglines_dir: Optional[str] = None
 
 

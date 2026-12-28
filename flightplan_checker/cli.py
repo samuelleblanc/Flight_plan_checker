@@ -63,6 +63,9 @@ def _build_config(args: argparse.Namespace) -> CheckConfig:
         dropsonde_kmz_path=args.dropsonde_kmz,
         dropsonde_file=args.dropsonde_file,
         greenland_coast_buffer_nm=args.greenland_buffer_nm,
+        max_flight_hours=args.max_flight_hours,
+        warn_flight_hours=args.warn_flight_hours,
+        max_flight_dist_nm=args.max_flight_dist_nm,
         movinglines_dir=args.movinglines_dir,
     )
 
@@ -97,6 +100,9 @@ def _add_check_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--dropsonde-kmz", help="Path to KMZ/KML with Canada no-drop line and village circles.")
     p.add_argument("--dropsonde-file", help="External dropsonde CSV/KML/KMZ file to check.")
     p.add_argument("--greenland-buffer-nm", type=float, default=15.0, help="Greenland coastal no-drop buffer [NM] (default: 15.0).")
+    p.add_argument("--max-flight-hours", type=float, help="Maximum feasible flight duration [hr] (auto 12.0 hr for NURTURE).")
+    p.add_argument("--warn-flight-hours", type=float, help="Flight duration warning threshold [hr] (auto 11.4 hr for NURTURE).")
+    p.add_argument("--max-flight-dist-nm", type=float, help="Maximum feasible flight distance [NM].")
     p.add_argument("--checks", help="Comma-separated list of check IDs to run.")
     p.add_argument("--skip", help="Comma-separated list of check IDs to skip.")
     p.add_argument("--md", dest="md_out", help="Write Markdown report to this path.")

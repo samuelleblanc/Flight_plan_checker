@@ -153,3 +153,64 @@ def test_nurture_kmz_scoping_and_real_data():
     # Should NOT apply NURTURE KMZ when campaign is ARCSIX
     rep_o = run_checks(other_plan, config=cfg, firs=[], airspaces=[])
     assert not any(f.code == "DROPSONDE_IN_CANADA_NODROP" for f in rep_o.findings)
+
+
+def test_duration_feasibility_and_curfews():
+    cfg = CheckConfig(enabled_checks=["airport"], use_faacifp=False, departure_alt_ft=100.0, arrival_alt_ft=100.0)
+
+    # 1. NURTURE 12.2 hr + takeoff 05:30 local + landing 22:30 local
+    p_long = FlightPlan(
+        name="N777", source_path="mem.xlsx", source_format="excel", campaign="NURTURE2027",
+        waypoints=[
+            Waypoint(0, 37.0, -76.0, utc_hours=10.5, local_hours=5.5, alt_kft=0.1, name="KLFI"),
+            Waypoint(1, 50.0, -80.0, utc_hours=16.5, local_hours=11.5, alt_kft=40.0, name="MIDPT"),
+            Waypoint(2, 37.0, -76.0, utc_hours=22.7, local_hours=22.5, alt_kft=0.1, name="KLFI"),
+        ],
+    )
+    compute_legs(p_long)
+    rep1 = run_checks(p_long, config=cfg, firs=[], airspaces=[])
+    c1 = {f.code for f in rep1.findings}
+    assert "FLIGHT_DURATION_EXCEEDS_MAX" in c1
+    assert "TAKEOFF_BEFORE_CURFEW" in c1
+    assert "LANDING_AFTER_CURFEW" in c1
+
+    # 2. NURTURE 11.6 hr (between 11.4 and 12.0 -> warning)
+    p_near = FlightPlan(
+        name="N777", source_path="mem.xlsx", source_format="excel", campaign="NURTURE2027",
+        waypoints=[
+            Waypoint(0, 37.0, -76.0, utc_hours=12.0, local_hours=7.0, alt_kft=0.1, name="KLFI"),
+            Waypoint(1, 50.0, -80.0, utc_hours=17.8, local_hours=12.8, alt_kft=40.0, name="MIDPT"),
+            Waypoint(2, 37.0, -76.0, utc_hours=23.6, local_hours=18.6, alt_kft=0.1, name="KLFI"),
+        ],
+    )
+    compute_legs(p_near)
+    rep2 = run_checks(p_near, config=cfg, firs=[], airspaces=[])
+    c2 = {f.code for f in rep2.findings}
+    assert "FLIGHT_DURATION_NEAR_MAX" in c2
+    assert "FLIGHT_DURATION_EXCEEDS_MAX" not in c2
+
+    # 3. Goose Bay (CYYR) 8.5 hr -> FLIGHT_DURATION_BASE_LIMIT warning
+    p_goose = FlightPlan(
+        name="N777", source_path="mem.xlsx", source_format="excel", campaign="NURTURE2027",
+        waypoints=[
+            Waypoint(0, 53.3192, -60.4258, utc_hours=11.0, local_hours=8.0, alt_kft=0.1, name="CYYR"),
+            Waypoint(1, 65.0, -60.0, utc_hours=15.25, local_hours=12.25, alt_kft=40.0, name="MIDPT"),
+            Waypoint(2, 53.3192, -60.4258, utc_hours=19.5, local_hours=16.5, alt_kft=0.1, name="CYYR"),
+        ],
+    )
+    compute_legs(p_goose)
+    rep3 = run_checks(p_goose, config=cfg, firs=[], airspaces=[])
+    assert any(f.code == "FLIGHT_DURATION_BASE_LIMIT" and "Goose Bay" in f.message for f in rep3.findings)
+
+    # 4. Mather (KMHR) 8.2 hr -> FLIGHT_DURATION_BASE_LIMIT warning
+    p_mather = FlightPlan(
+        name="N777", source_path="mem.xlsx", source_format="excel", campaign="ARCSIX",
+        waypoints=[
+            Waypoint(0, 38.5553, -121.2972, utc_hours=15.0, local_hours=7.0, alt_kft=0.1, name="KMHR"),
+            Waypoint(1, 48.0, -125.0, utc_hours=19.1, local_hours=11.1, alt_kft=40.0, name="MIDPT"),
+            Waypoint(2, 38.5553, -121.2972, utc_hours=23.2, local_hours=15.2, alt_kft=0.1, name="KMHR"),
+        ],
+    )
+    compute_legs(p_mather)
+    rep4 = run_checks(p_mather, config=cfg, firs=[], airspaces=[])
+    assert any(f.code == "FLIGHT_DURATION_BASE_LIMIT" and "Mather" in f.message for f in rep4.findings)

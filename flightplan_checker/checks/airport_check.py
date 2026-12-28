@@ -319,4 +319,150 @@ def run_airport_check(
                         )
                     )
 
+    # 3. Total flight duration & distance feasibility checks
+    total_min = plan.total_time_min
+    time_src = "UTC"
+    if total_min is None:
+        est_min, time_src = _estimate_elapsed_min(plan, 0, len(plan.waypoints) - 1, platform, bridge)
+        total_min = est_min
+
+    if total_min is not None:
+        total_hr = total_min / 60.0
+        ctx = f"{plan.campaign or ''} {plan.name or ''} {plan.source_path or ''}".lower()
+        is_nurture = "nurture" in ctx
+
+        max_hr = config.max_flight_hours if config.max_flight_hours is not None else (12.0 if is_nurture else None)
+        warn_hr = config.warn_flight_hours if config.warn_flight_hours is not None else (11.4 if is_nurture else None)
+
+        if max_hr is not None and total_hr > max_hr:
+            findings.append(
+                Finding(
+                    check_id="airport",
+                    severity=Severity.ERROR,
+                    code="FLIGHT_DURATION_EXCEEDS_MAX",
+                    message=(
+                        f"Total flight duration ({total_hr:.2f} hr, {time_src}) exceeds the "
+                        f"{max_hr:.1f} hr maximum limit{' for NURTURE' if is_nurture else ''}."
+                    ),
+                    recommendation=f"Shorten route to <= {max_hr:.1f} hr (and ideally <= {warn_hr or max_hr:.1f} hr).",
+                    details={"total_hours": round(total_hr, 2), "max_hours": max_hr},
+                )
+            )
+        elif warn_hr is not None and total_hr > warn_hr:
+            findings.append(
+                Finding(
+                    check_id="airport",
+                    severity=Severity.WARNING,
+                    code="FLIGHT_DURATION_NEAR_MAX",
+                    message=(
+                        f"Total flight duration ({total_hr:.2f} hr, {time_src}) exceeds the "
+                        f"{warn_hr:.1f} hr warning threshold{' (12.0 hr NURTURE max)' if is_nurture else ''}."
+                    ),
+                    recommendation="Verify crew duty day, winds, and reserve margins.",
+                    details={"total_hours": round(total_hr, 2), "warn_hours": warn_hr},
+                )
+            )
+
+        # Goose Bay (CYYR) or Mather (KMHR) 8-hour warning
+        def _is_base(wp: Waypoint, codes: set[str], ref_lat: float, ref_lon: float) -> bool:
+            nm = (wp.name or "").strip().upper()
+            cm = (wp.comments or "").strip().upper()
+            if any(c in nm or c in cm for c in codes):
+                return True
+            return bridge.spherical_dist_nm(wp.lat, wp.lon, ref_lat, ref_lon) <= 15.0
+
+        base_hits: List[str] = []
+        if _is_base(dep, {"CYYR", "YYR", "GOOSE"}, 53.3192, -60.4258) or _is_base(arr, {"CYYR", "YYR", "GOOSE"}, 53.3192, -60.4258):
+            base_hits.append("Goose Bay (CYYR)")
+        if _is_base(dep, {"KMHR", "MHR", "MATHER"}, 38.5553, -121.2972) or _is_base(arr, {"KMHR", "MHR", "MATHER"}, 38.5553, -121.2972):
+            base_hits.append("Mather (KMHR)")
+
+        if base_hits and total_hr >= config.base_warn_hours:
+            findings.append(
+                Finding(
+                    check_id="airport",
+                    severity=Severity.WARNING,
+                    code="FLIGHT_DURATION_BASE_LIMIT",
+                    message=(
+                        f"Flight operating from {', '.join(base_hits)} has duration {total_hr:.2f} hr "
+                        f"(>= {config.base_warn_hours:.1f} hr base warning threshold)."
+                    ),
+                    recommendation="Confirm base operational / crew / fuel limits for >= 8 hr flights from this airfield.",
+                    details={"bases": base_hits, "total_hours": round(total_hr, 2)},
+                )
+            )
+
+    if config.max_flight_dist_nm is not None and plan.total_dist_nm > config.max_flight_dist_nm:
+        findings.append(
+            Finding(
+                check_id="airport",
+                severity=Severity.ERROR,
+                code="FLIGHT_DIST_EXCEEDS_MAX",
+                message=(
+                    f"Total flight distance ({plan.total_dist_nm:.1f} NM) exceeds maximum feasible "
+                    f"range ({config.max_flight_dist_nm:.1f} NM)."
+                ),
+                recommendation="Reduce total track distance or plan a fuel stop.",
+            )
+        )
+
+    # 4. Takeoff (< 06:00 local) and landing (> 22:00 local) curfew warnings
+    def _local_hour(wp: Waypoint) -> Optional[float]:
+        if wp.local_hours is not None:
+            return wp.local_hours
+        if wp.utc_hours is not None and plan.utc_offset_hours is not None:
+            return wp.utc_hours + plan.utc_offset_hours
+        return None
+
+    def _fmt_hhmm(h: float) -> str:
+        tod = h % 24.0
+        hh = int(tod)
+        mm = int(round((tod - hh) * 60.0))
+        if mm == 60:
+            hh = (hh + 1) % 24
+            mm = 0
+        return f"{hh:02d}:{mm:02d}"
+
+    dep_loc = _local_hour(dep)
+    if dep_loc is not None:
+        dep_tod = dep_loc % 24.0
+        if dep_tod < config.earliest_takeoff_local_hour:
+            findings.append(
+                Finding(
+                    check_id="airport",
+                    severity=Severity.WARNING,
+                    code="TAKEOFF_BEFORE_CURFEW",
+                    message=(
+                        f"Takeoff from {dep.display_name} at {_fmt_hhmm(dep_loc)} local is before "
+                        f"{_fmt_hhmm(config.earliest_takeoff_local_hour)} AM."
+                    ),
+                    wp_index=dep.index,
+                    lat=dep.lat,
+                    lon=dep.lon,
+                    recommendation="Verify airfield hours, noise curfew, and early crew show time.",
+                    details={"local_hour": round(dep_tod, 2)},
+                )
+            )
+
+    arr_loc = _local_hour(arr)
+    if arr_loc is not None:
+        arr_tod = arr_loc % 24.0
+        if arr_loc > config.latest_landing_local_hour or arr_tod > config.latest_landing_local_hour or arr_tod < config.earliest_takeoff_local_hour:
+            findings.append(
+                Finding(
+                    check_id="airport",
+                    severity=Severity.WARNING,
+                    code="LANDING_AFTER_CURFEW",
+                    message=(
+                        f"Landing at {arr.display_name} at {_fmt_hhmm(arr_loc)} local is after "
+                        f"{_fmt_hhmm(config.latest_landing_local_hour)} (10:00 PM)."
+                    ),
+                    wp_index=arr.index,
+                    lat=arr.lat,
+                    lon=arr.lon,
+                    recommendation="Verify airfield hours, night landing curfew, and crew duty limits.",
+                    details={"local_hour": round(arr_tod, 2)},
+                )
+            )
+
     return findings
