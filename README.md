@@ -51,7 +51,38 @@ fpcheck check my_flight.kml --live-sua --airspace-file custom_tfr.geojson --html
 
 # Override platform, airport elevations, or FIR tolerance
 fpcheck check my_flight.xlsx --platform dc8 --fir-tolerance-nm 3.0 --dep-alt-ft 2543 --arr-alt-ft 2543 --enforce-alt-rule
+
+# Auto-generate a cleaned _proposed.xlsx plan (add -i / --interactive for guided Q&A)
+fpcheck check my_flight.xlsx --out-dir ./audit_reports --propose --interactive
 ```
+
+## Guided Q&A Fix Wizard (Colab & CLI)
+
+After running checks, the interactive wizard inspects only the issues found in your flight plan and asks targeted questions before generating `<stem>_proposed.xlsx` (plus checked KML, Markdown report, and Leaflet map):
+
+- **Google Colab / Jupyter** (`notebooks/Flight_Plan_Checker_Colab.ipynb`, Cell 4): calls `launch_notebook_wizard(...)` with `ipywidgets` controls for airport elevations, `N/S/E/W/H` renaming prefix, published ATC fix aliases, coordinate rounding (`DDD MM.M`, `DDD MM`, or keep exact specific waypoints), per-airspace lateral detour checkboxes, FIR crossing strategy (snap to published fix vs. insert `F01`/`F02`), long-leg splitting, TOC/TOD climb/descent buffers, Canadian FL290 / NAT FL430 / odd-even cruise altitudes, and early takeoff curfew shifting.
+- **CLI**: pass `--propose --interactive` (or `-i`, which implies `--propose`) to answer the same questions in the terminal and print a Before → After error/warning summary.
+
+## Automated Google Drive Cron Sync (`rclone` + `mutt`/`smtp`)
+
+Copy `scripts/cron_config.example.json` to your local config and run via `scripts/run_fpcheck_cron.sh` (which wraps execution in `flock` to prevent overlapping cron runs):
+
+```bash
+fpcheck cron-sync --config /path/to/cron_config.json --dry-run
+```
+
+### Avoiding Google Drive `rclone` Rate Limits
+
+1. **Use your own Google Cloud OAuth `client_id` / `client_secret`** in `rclone config` (rclone's shared default `client_id` is heavily rate-limited): create a Desktop OAuth client in Google Cloud Console with the Google Drive API enabled and update your `gdrive` remote via `rclone config`.
+2. **Do not shell-escape spaces in JSON**: write `"rclone_remote": "gdrive:NURTURE/2027 Deployment/Flight Planning"` (no backslashes; `cron_sync.py` also normalizes `\ ` defensively).
+3. **Built-in throttling & retry**: `cron_sync.py` passes `--tpslimit`, `--tpslimit-burst`, `--checkers`, `--transfers`, `--fast-list`, `--max-depth`, `--drive-pacer-min-sleep`, `--retries`, `--low-level-retries`, and `--exclude` directly to `rclone`, supports `recent_days` (`--max-age`), and retries transient `429`/`rateLimitExceeded` responses with exponential backoff.
+
+### Emailing the File Creator & Last Modifier
+
+When `"email_file_authors": true` is set, `cron_sync.py`:
+- Queries Google Drive v3 API directly using the OAuth token from `rclone.conf` (`files.get?supportsAllDrives=true` and `revisions.list` as fallback for Shared Drives where `owners` is omitted) to obtain creator and last-modifier names/emails.
+- Reads `.xlsx` document properties (`creator`, `lastModifiedBy`) via `openpyxl` as an additional fallback.
+- Maps display names (exact or case-insensitive substring) to addresses via `"user_email_map"` in `cron_config.json`, merges and deduplicates them with `"email_to"`, and sends the report with `mutt` (default) or `smtp`.
 
 ## Recommended Future Checks (Easy to Add)
 
@@ -64,7 +95,6 @@ The check runner (`flightplan_checker/checks/__init__.py`) is modular so new che
 5. **Magnetic vs. true course conversion**: apply WMM/IGRF declination (or `FAACIFP18` VOR magvar) to the ATC hemispheric altitude rule and `rDME` naming checks.
 6. **Solar zenith / science-window validation**: verify leg SZA/sunlit requirements for optical/remote-sensing campaigns using `movinglines/map_utils.py`.
 7. **Diversion / alternate airport reachability**: flag legs exceeding max distance from a suitable alternate airport.
-8. **Auto-fix mode**: automatically insert suggested `FAACIFP18` fixes at FIR crossings and snap cruise altitudes via `atc_snap_alt` into a revised `moving_lines` workbook.
 
 ## Testing
 

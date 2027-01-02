@@ -31,6 +31,11 @@ if [[ -d "$FP_REPO_DIR/.git" ]]; then
 fi
 export MOVINGLINES_DIR="$FP_REPO_DIR/movinglines"
 
+LOCK_FILE="${LOCK_FILE:-/tmp/fpcheck_cron.lock}"
 echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] Starting fpcheck cron-sync..."
-fpcheck cron-sync --config "$CONFIG_FILE"
+if command -v flock >/dev/null 2>&1; then
+  flock -n "$LOCK_FILE" fpcheck cron-sync --config "$CONFIG_FILE" || echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] Skipping run (previous run still active or exited non-zero)."
+else
+  fpcheck cron-sync --config "$CONFIG_FILE"
+fi
 echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] Done."

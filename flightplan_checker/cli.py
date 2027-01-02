@@ -112,17 +112,20 @@ def _add_check_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--kml-out", help="Write annotated KML/KMZ (.kml or .kmz) to this path.")
     p.add_argument("--propose", action="store_true", help="Generate a cleaned <name>_proposed.xlsx file fixing detected issues.")
     p.add_argument("--propose-out", help="Write proposed Excel workbook to this explicit path.")
+    p.add_argument("-i", "--interactive", action="store_true", help="Run interactive Q&A wizard to customize proposed fixes (implies --propose).")
     p.add_argument("--out-dir", help="Write all reports (md, json, html, xlsx, kml) into this directory.")
     p.add_argument("-q", "--quiet", action="store_true", help="Hide INFO findings in terminal output.")
 
 
 def _run_on_file(file_path: Path, args: argparse.Namespace) -> int:
+    from .notebook_wizard import run_cli_qa
     from .proposer import export_proposed_excel, propose_flight_plan
 
     cfg = _build_config(args)
     bridge = MovingLinesBridge(movinglines_dir=cfg.movinglines_dir)
     plans = load_flight_plans(file_path, sheet=args.sheet, bridge=bridge)
 
+    want_propose = bool(args.propose or args.propose_out or args.interactive)
     exit_code = 0
     for idx, plan in enumerate(plans):
         report = run_checks(plan, config=cfg, bridge=bridge)
@@ -141,11 +144,20 @@ def _run_on_file(file_path: Path, args: argparse.Namespace) -> int:
             xl_p = export_annotated_excel(report, od / f"{stem}_checked.xlsx")
             km_p = export_annotated_kml(report, od / f"{stem}_checked.kml")
             print(f"Saved reports:\n  MD  : {md_p}\n  JSON: {js_p}\n  HTML: {ht_p}\n  XLSX: {xl_p}\n  KML : {km_p}")
-            if args.propose or args.propose_out:
+            if want_propose:
                 prop_path = Path(args.propose_out) if args.propose_out else (od / f"{stem}_proposed.xlsx")
-                proposed, changes = propose_flight_plan(plan, report, config=cfg, bridge=bridge)
+                opts = run_cli_qa(plan, report, config=cfg) if args.interactive else None
+                proposed, changes = propose_flight_plan(plan, report, config=cfg, bridge=bridge, options=opts)
                 export_proposed_excel(proposed, changes, prop_path)
-                print(f"  PROP: {prop_path} ({len(changes)} changes)")
+                if args.interactive:
+                    after_rep = run_checks(proposed, config=cfg, bridge=bridge)
+                    print(
+                        f"  PROP: {prop_path} ({len(changes)} changes) | "
+                        f"Errors: {report.error_count} -> {after_rep.error_count}, "
+                        f"Warnings: {report.warning_count} -> {after_rep.warning_count}"
+                    )
+                else:
+                    print(f"  PROP: {prop_path} ({len(changes)} changes)")
         else:
             suffix = "" if idx == 0 else f"_{idx + 1}"
             if args.md_out:
@@ -168,12 +180,21 @@ def _run_on_file(file_path: Path, args: argparse.Namespace) -> int:
                 p = Path(args.kml_out)
                 out = p if idx == 0 else p.with_stem(p.stem + suffix)
                 print(f"Saved annotated KML/KMZ: {export_annotated_kml(report, out)}")
-            if args.propose or args.propose_out:
+            if want_propose:
                 base_p = Path(args.propose_out) if args.propose_out else file_path.with_name(f"{stem}_proposed.xlsx")
                 out = base_p if idx == 0 else base_p.with_stem(base_p.stem + suffix)
-                proposed, changes = propose_flight_plan(plan, report, config=cfg, bridge=bridge)
+                opts = run_cli_qa(plan, report, config=cfg) if args.interactive else None
+                proposed, changes = propose_flight_plan(plan, report, config=cfg, bridge=bridge, options=opts)
                 export_proposed_excel(proposed, changes, out)
-                print(f"Saved proposed Excel: {out} ({len(changes)} changes)")
+                if args.interactive:
+                    after_rep = run_checks(proposed, config=cfg, bridge=bridge)
+                    print(
+                        f"Saved proposed Excel: {out} ({len(changes)} changes) | "
+                        f"Errors: {report.error_count} -> {after_rep.error_count}, "
+                        f"Warnings: {report.warning_count} -> {after_rep.warning_count}"
+                    )
+                else:
+                    print(f"Saved proposed Excel: {out} ({len(changes)} changes)")
 
     return exit_code
 
