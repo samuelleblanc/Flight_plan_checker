@@ -60,7 +60,7 @@ fpcheck check my_flight.xlsx --out-dir ./audit_reports --propose --interactive
 
 After running checks, the interactive wizard inspects only the issues found in your flight plan and asks targeted questions before generating `<stem>_proposed.xlsx` (plus checked KML, Markdown report, and Leaflet map):
 
-- **Google Colab / Jupyter** (`notebooks/Flight_Plan_Checker_Colab.ipynb`, Cell 4): calls `launch_notebook_wizard(...)` with `ipywidgets` controls for airport elevations, `N/S/E/W/H` renaming prefix, published ATC fix aliases, coordinate rounding (`DDD MM.M`, `DDD MM`, or keep exact specific waypoints), per-airspace lateral detour checkboxes, FIR crossing strategy (snap to published fix vs. insert `F01`/`F02`), long-leg splitting, TOC/TOD climb/descent buffers, Canadian FL290 / NAT FL430 / odd-even cruise altitudes, and early takeoff curfew shifting.
+- **Google Colab / Jupyter** (`notebooks/Flight_Plan_Checker_Colab.ipynb`, Cell 4): calls `launch_notebook_wizard(...)` with `ipywidgets` controls for airport elevations, `N/S/E/W/H` numbered-waypoint renaming prefix, published ATC fix aliases, coordinate rounding (`DDD MM.M`, `DDD MM`, or keep exact specific waypoints), per-airspace lateral detour checkboxes, FIR crossing strategy (snap to published fix vs. insert `F01`/`F02`), long-leg splitting, TOC/TOD climb/descent buffers, Canadian FL290 / NAT FL430 / odd-even cruise altitudes, and early takeoff curfew shifting.
 - **CLI**: pass `--propose --interactive` (or `-i`, which implies `--propose`) to answer the same questions in the terminal and print a Before → After error/warning summary.
 
 ## Automated Google Drive Cron Sync (`rclone` + `mutt`/`smtp`)

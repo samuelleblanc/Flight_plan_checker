@@ -39,8 +39,8 @@ def build_diagnostic_questions(
         questions.append({
             "id": "fix_forbidden_names",
             "category": "Naming & Coordinates",
-            "title": "Forbidden N/S/E/W/H waypoint prefixes",
-            "prompt": "Rename custom waypoints that start with N, S, E, W, or H?",
+            "title": "Forbidden N/S/E/W/H numbered waypoints",
+            "prompt": "Rename numbered custom waypoints that start with N, S, E, W, or H (e.g. N1002)?",
             "type": "bool",
             "default": True,
         })
@@ -48,7 +48,7 @@ def build_diagnostic_questions(
             "id": "rename_prefix",
             "category": "Naming & Coordinates",
             "title": "Replacement prefix",
-            "prompt": "Prefix letter(s) to use when renaming forbidden waypoints (avoid N/S/E/W/H):",
+            "prompt": "Prefix letter(s) to use when renaming forbidden numbered waypoints (avoid N/S/E/W/H):",
             "type": "text",
             "default": "X",
         })

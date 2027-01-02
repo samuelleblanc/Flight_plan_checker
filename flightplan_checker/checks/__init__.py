@@ -25,7 +25,7 @@ from .waypoint_check import run_waypoint_check
 
 
 CHECK_DESCRIPTIONS: Dict[str, str] = {
-    "waypoints": "Coordinate bounds, DDD MM.M rounding/leading-zero, N/S/E/W/H naming, published fix aliases, duplicates.",
+    "waypoints": "Coordinate bounds, DDD MM.M rounding/leading-zero, N/S/E/W/H numbered waypoint naming, published fix aliases, duplicates.",
     "fir": "FIR boundary entry/exit crossings, named waypoint enforcement, and FAACIFP18 fix lookup.",
     "airspace": "Altitude-aware intersection checks against Restricted, Warning, Prohibited, SUA, and local airspaces.",
     "altitude": "ATC hemispheric odd/even rule, Canadian FL290 ADS-B minimum, and NAT FL430 check.",

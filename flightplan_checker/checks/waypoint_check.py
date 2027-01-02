@@ -19,7 +19,14 @@ _VALID_FMS_RE = re.compile(r"^[A-Z0-9]{1,5}$")
 _VALID_RDME_RE = re.compile(r"^[A-Z]{2,4}\d{6}$")
 _VALID_OCEANIC_RE = re.compile(r"^(?:\d{2,4}[NS]\d{3,5}[EW]|[NS]\d{2,4}[EW]\d{3,5})$")
 _FORBIDDEN_INITIAL = {"N", "S", "E", "W", "H"}
+_FORBIDDEN_NUMBERED_RE = re.compile(r"^[NSEWH]\d+$")
 _LON_DM_NO_LEAD_ZERO_RE = re.compile(r"^[+-]?(\d{1,2})\s+\d{1,2}(?:\.\d+)?$")
+
+
+def is_forbidden_numbered_waypoint(name: str) -> bool:
+    """Return True if ``name`` is a numbered waypoint starting with N, S, E, W, or H (e.g. N1002)."""
+    s = (name or "").strip().upper()
+    return bool(_FORBIDDEN_NUMBERED_RE.match(s))
 
 
 def _arcmin_offset(deg: float) -> Tuple[float, float]:
@@ -163,7 +170,7 @@ def run_waypoint_check(
                     wp_index=i,
                     lat=wp.lat,
                     lon=wp.lon,
-                    recommendation="Assign a concise 5-character alphanumeric FAA/FMS identifier (not starting with N/S/E/W/H).",
+                    recommendation="Assign a concise 5-character alphanumeric FAA/FMS identifier (numbered waypoints must not start with N/S/E/W/H).",
                 )
             )
             continue
@@ -171,20 +178,20 @@ def run_waypoint_check(
         uname = raw_name.upper()
         is_special_fmt = bool(_VALID_RDME_RE.match(uname) or _VALID_OCEANIC_RE.match(uname))
 
-        if config.forbid_cardinal_h_prefix and uname[0] in _FORBIDDEN_INITIAL and not is_pub_fix and not is_special_fmt:
+        if config.forbid_cardinal_h_prefix and is_forbidden_numbered_waypoint(uname) and not is_pub_fix and not is_special_fmt:
             findings.append(
                 Finding(
                     check_id="waypoints",
                     severity=Severity.ERROR,
                     code="WP_FORBIDDEN_INITIAL_LETTER",
                     message=(
-                        f"Waypoint name '{raw_name}' starts with '{uname[0]}' — custom waypoint names must not "
-                        f"begin with cardinal directions (N, S, E, W) or H."
+                        f"Numbered waypoint name '{raw_name}' starts with '{uname[0]}' — numbered custom waypoints "
+                        f"must not begin with cardinal directions (N, S, E, W) or H (fully named waypoints like 'EXACT' are allowed)."
                     ),
                     wp_index=i,
                     lat=wp.lat,
                     lon=wp.lon,
-                    recommendation=f"Rename '{raw_name}' so it does not start with N, S, E, W, or H (and keep unique per flight).",
+                    recommendation=f"Rename '{raw_name}' so it does not start with N, S, E, W, or H (and keep unique per flight), or use a full non-numbered name.",
                 )
             )
 

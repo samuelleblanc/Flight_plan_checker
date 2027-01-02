@@ -102,8 +102,8 @@ def test_proposer_prefix_rounding_preserve_and_fir_snap():
     br = MovingLinesBridge()
     plan = _make_plan([
         Waypoint(0, 38.5123, -75.0417, alt_kft=0.0, utc_hours=12.0, name="N2301"),
-        Waypoint(1, 38.5123, -73.0417, alt_kft=30.0, utc_hours=13.0, name="CALPT"),
-        Waypoint(2, 38.5000, -71.0000, alt_kft=30.0, utc_hours=14.0, name="FINSH"),
+        Waypoint(1, 38.5123, -73.0417, alt_kft=30.0, utc_hours=13.0, name="EXACT"),
+        Waypoint(2, 38.5000, -71.0000, alt_kft=30.0, utc_hours=14.0, name="ENDPT"),
     ])
     cfg = CheckConfig(use_faacifp=False, fir_wp_tolerance_nm=5.0)
     rep = run_checks(plan, config=cfg, firs=[], airspaces=[])
@@ -124,18 +124,19 @@ def test_proposer_prefix_rounding_preserve_and_fir_snap():
     opts = ProposalOptions(
         rename_prefix="A",
         rounding_mode="whole_min",
-        preserve_exact_waypoints=["CALPT"],
+        preserve_exact_waypoints=["EXACT"],
         fir_mode="snap_published",
         fir_snap_max_nm=25.0,
     )
     proposed, changes = propose_flight_plan(plan, rep, config=cfg, bridge=br, options=opts)
     names = [w.name for w in proposed.waypoints]
-    assert names[0].startswith("A")
+    assert names[0] == "A2301"
+    assert "ENDPT" in names
     assert "SIE" in names
     # WP0 (renamed A2301) rounded to whole minute
     assert abs((proposed.waypoints[0].lat * 60.0) - round(proposed.waypoints[0].lat * 60.0)) < 1e-6
-    # CALPT preserved unrounded
-    exact_wp = next(w for w in proposed.waypoints if w.name == "CALPT")
+    # EXACT preserved unrenamed and unrounded
+    exact_wp = next(w for w in proposed.waypoints if w.name == "EXACT")
     assert abs(exact_wp.lat - 38.5123) < 1e-6
     assert abs(exact_wp.lon - (-73.0417)) < 1e-6
     assert any(c.action == "INSERTED_FIR" and c.wp_name == "SIE" for c in changes)

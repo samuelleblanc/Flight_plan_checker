@@ -95,7 +95,7 @@ def _add_check_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--canadian-min-alt-ft", type=float, default=29000.0, help="Minimum cruise altitude in Canadian FIRs [ft] (default: 29000).")
     p.add_argument("--max-leg-dist-nm", type=float, default=450.0, help="Max leg distance before flagging ~1 hr spacing warning (default: 450).")
     p.add_argument("--no-coord-rounding", action="store_true", help="Skip whole-minute / 0.1-min coordinate rounding checks.")
-    p.add_argument("--allow-cardinal-h-prefix", action="store_true", help="Allow custom waypoint names starting with N, S, E, W, or H.")
+    p.add_argument("--allow-cardinal-h-prefix", action="store_true", help="Allow numbered waypoint names starting with N, S, E, W, or H (e.g. N1002).")
     p.add_argument("--prior-waypoints", help="Comma-separated names or file of waypoint names used on prior flights.")
     p.add_argument("--dropsonde-kmz", help="Path to KMZ/KML with Canada no-drop line and village circles.")
     p.add_argument("--dropsonde-file", help="External dropsonde CSV/KML/KMZ file to check.")

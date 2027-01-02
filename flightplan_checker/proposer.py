@@ -18,6 +18,7 @@ from .airspace.faacifp import FAACIFPDatabase
 from .airspace.geometry_utils import leg_linestring_lonlat, nm_to_deg_approx
 from .checks.altitude_check import _NAT_OCEANIC_FIRS
 from .checks.fir_check import is_meaningful_named_waypoint, run_fir_check
+from .checks.waypoint_check import is_forbidden_numbered_waypoint
 from .loaders import compute_legs
 from .models import (
     AirspaceZone,
@@ -114,12 +115,12 @@ def _gc_intermediate(lat1: float, lon1: float, lat2: float, lon2: float, frac: f
 def _unique_name(candidate: str, used: set[str], prefix: str = "X") -> str:
     pfx = _sanitize_prefix(prefix)
     cand = candidate.strip().upper()[:5]
-    if cand and cand not in used and cand[0] not in _FORBIDDEN_INITIAL:
+    if cand and cand not in used and not is_forbidden_numbered_waypoint(cand):
         used.add(cand)
         return cand
-    if cand and cand[0] in _FORBIDDEN_INITIAL:
+    if cand and is_forbidden_numbered_waypoint(cand):
         alt = (pfx + cand[1:])[:5]
-        if alt not in used and alt[0] not in _FORBIDDEN_INITIAL:
+        if alt not in used and not is_forbidden_numbered_waypoint(alt):
             used.add(alt)
             return alt
     for i in range(1, 100):
@@ -443,7 +444,7 @@ def propose_flight_plan(
                 new_n = _unique_name(f"WP{i + 1:02d}", used_names, prefix="P")
                 wp.name = new_n
                 changes.append(ProposedChange(new_n, "RENAMED", f"Assigned name '{new_n}' to unnamed WP #{i + 1}."))
-            elif opts.fix_forbidden_names and cur_u[0] in _FORBIDDEN_INITIAL and cur_u not in name_map:
+            elif opts.fix_forbidden_names and is_forbidden_numbered_waypoint(cur_u) and cur_u not in name_map:
                 new_n = _unique_name(cur_u, used_names, prefix=rename_prefix)
                 wp.name = new_n
                 name_map[cur_u] = new_n
@@ -451,7 +452,7 @@ def propose_flight_plan(
                     ProposedChange(
                         new_n,
                         "RENAMED",
-                        f"Renamed '{orig_name}' -> '{new_n}' (removed forbidden initial '{cur_u[0]}').",
+                        f"Renamed numbered waypoint '{orig_name}' -> '{new_n}' (removed forbidden initial '{cur_u[0]}').",
                     )
                 )
             else:

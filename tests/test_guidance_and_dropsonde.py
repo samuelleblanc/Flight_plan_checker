@@ -44,11 +44,15 @@ def test_canadian_fl290_and_nat_fl430():
 
 def test_long_leg_and_waypoint_naming_and_rounding():
     # Leg 1: ~540 NM (>450 NM -> LEG_TOO_LONG)
-    # WP0: 'N2102' starts with 'N' -> WP_FORBIDDEN_INITIAL_LETTER, raw_lon '-76 21.60' -> missing leading zero
-    # WP1: 'H9901' starts with 'H', not rounded to 0.1 min, repeated across flights
+    # WP0: 'N2102' (numbered, starts with 'N') -> WP_FORBIDDEN_INITIAL_LETTER, raw_lon '-76 21.60' -> missing leading zero
+    # WP1: 'H9901' (numbered, starts with 'H') -> WP_FORBIDDEN_INITIAL_LETTER, not rounded to 0.1 min, repeated across flights
+    # WP2-WP4: full names 'EXACT', 'SATPT', 'HAVEN' -> must NOT trigger WP_FORBIDDEN_INITIAL_LETTER
     plan = _make_plan([
         Waypoint(0, 40.0, -76.36, utc_hours=12.0, alt_kft=40.0, name="N2102", raw_lon_str="-76 21.60"),
         Waypoint(1, 49.0, -76.124, utc_hours=13.2, alt_kft=40.0, name="H9901"),
+        Waypoint(2, 49.5, -75.0, utc_hours=13.5, alt_kft=40.0, name="EXACT"),
+        Waypoint(3, 50.0, -74.0, utc_hours=13.8, alt_kft=40.0, name="SATPT"),
+        Waypoint(4, 50.5, -73.0, utc_hours=14.1, alt_kft=40.0, name="HAVEN"),
     ])
     cfg = CheckConfig(
         enabled_checks=["waypoints", "physics"],
@@ -62,6 +66,8 @@ def test_long_leg_and_waypoint_naming_and_rounding():
     assert "WP_LON_MISSING_LEADING_ZERO" in codes
     assert "WP_COORD_NOT_TENTH_MIN" in codes
     assert "WP_REPEATED_ACROSS_FLIGHTS" in codes
+    forbidden_wps = {f.wp_index for f in rep.findings if f.code == "WP_FORBIDDEN_INITIAL_LETTER"}
+    assert forbidden_wps == {0, 1}
 
 
 def test_special_points_excel_loader_and_dropsonde_checks(tmp_path: Path):
